@@ -2,7 +2,7 @@
 Static site. Form and response Sheet are NOT touched.
 
 ## Update numbers
-Edit `data.json` (counts per branch, `total`, optional `heads`, `names`).
+Run `python3 tools/build_data.py <sheet_export.json>` or edit `data.json` by hand.
 Names: add "First L." only for people who agreed.
 Commit to `main`. Site redeploys.
 

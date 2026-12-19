@@ -1,0 +1,36 @@
+#!/usr/bin/env python3
+"""Build data.json from Drive read_file_content JSON of the response sheet.
+Usage: build_data.py <saved_tool_result.json> [out=data.json]
+Booking = attending answer starts with "Definitely In". Heads = self + spouse + kids.
+Only branch, full name, counts leave the sheet. No phone/email/payment proof."""
+import json, re, sys, datetime
+src = sys.argv[1]; out = sys.argv[2] if len(sys.argv) > 2 else "data.json"
+t = json.load(open(src))["fileContent"]
+rows = [[c.strip() for c in l.strip().strip("|").split("|")] for l in t.splitlines()
+        if l.startswith("|") and not re.match(r"^\|\s*:?-", l)]
+rows = [r for r in rows if any(r)]
+H = rows[0]; rows = rows[1:]
+ix = lambda pat: next(i for i, h in enumerate(H) if re.search(pat, h, re.I))
+iN, iB, iA = ix(r"^full name"), ix(r"^branch"), ix(r"attending the silver")
+iS, iK1, iK2, iP = ix(r"spouse attending"), ix(r"kids under"), ix(r"kids 12"), ix(r"payment status")
+def branch(s):
+    s = s.lower()
+    for k, n in (("comput", "CS"), ("electronic", "ECE"), ("mech", "Mechanical"), ("electrical", "Electrical"),
+                 ("chem", "Chemical"), ("metal", "Metallurgy"), ("civil", "Civil"), ("arch", "Architecture")):
+        if k in s: return n
+    return "Other"
+def num(s):
+    m = re.search(r"\d+", s); return int(m.group()) if m else 0
+def nice(s):
+    return " ".join(w if w.lower().rstrip(".") in ("dr", "mr", "mrs") and False else w.capitalize() for w in s.split())
+res = {"updated": datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=5, minutes=30))).isoformat(timespec="seconds"),
+       "total": 0, "heads": 0, "paid": 0, "branches": {}}
+for r in rows:
+    if not r[iA].lower().startswith("definitely in"): continue
+    b = res["branches"].setdefault(branch(r[iB]), {"count": 0, "heads": 0, "names": []})
+    h = 1 + (1 if r[iS].lower().startswith("yes") else 0) + num(r[iK1]) + num(r[iK2])
+    b["count"] += 1; b["heads"] += h; b["names"].append(nice(r[iN]))
+    res["total"] += 1; res["heads"] += h
+    if r[iP].lower().startswith("paid"): res["paid"] += 1
+json.dump(res, open(out, "w"), indent=2, ensure_ascii=False)
+print(res["total"], "bookings,", res["heads"], "people,", res["paid"], "paid")

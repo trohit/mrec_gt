@@ -1,10 +1,44 @@
 {
-  "updated": "2026-12-19T17:00:00+05:30",
+  "updated": "2026-12-19T18:38:26+05:30",
   "total": 12,
+  "heads": 35,
+  "paid": 6,
   "branches": {
-    "ECE": { "count": 5, "names": [] },
-    "CS": { "count": 3, "names": [] },
-    "Mechanical": { "count": 2, "names": [] },
-    "Civil": { "count": 2, "names": [] }
+    "Mechanical": {
+      "count": 2,
+      "heads": 5,
+      "names": [
+        "Dr Shital Kumar Garg",
+        "Punit Agarwal"
+      ]
+    },
+    "Civil": {
+      "count": 2,
+      "heads": 3,
+      "names": [
+        "Rahul Singh",
+        "Keshav Kumar Agarwal"
+      ]
+    },
+    "ECE": {
+      "count": 4,
+      "heads": 12,
+      "names": [
+        "Piyush Bansal",
+        "Deepak Gupta",
+        "Hilda Johnson",
+        "Aakash"
+      ]
+    },
+    "CS": {
+      "count": 4,
+      "heads": 15,
+      "names": [
+        "Abhijeet Choudhary",
+        "Deepak Kakrania",
+        "Rohit Talukdar",
+        "Rajesh Kumar"
+      ]
+    }
   }
 }

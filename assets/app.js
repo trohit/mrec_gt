@@ -70,7 +70,7 @@
     $("#goalFill").style.width = pct + "%";
     $("#goalBar").setAttribute("aria-valuenow", pct);
     $("#goalPct").textContent = pct + "%";
-    $("#goalN").textContent = C.GOAL;
+    $("#goalN").textContent = C.GOAL + (data.paid != null ? " · " + data.paid + " paid" : "");
     if (data.updated) {
       var t = new Date(data.updated);
       if (!isNaN(t)) $("#upd").textContent = "Updated " + t.toLocaleString("en-IN", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
