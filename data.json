@@ -1,15 +1,16 @@
 {
-  "updated": "2026-12-19T18:38:26+05:30",
-  "total": 12,
-  "heads": 35,
+  "updated": "2026-12-19T20:07:45+05:30",
+  "total": 13,
+  "heads": 36,
   "paid": 6,
   "branches": {
     "Mechanical": {
-      "count": 2,
-      "heads": 5,
+      "count": 3,
+      "heads": 6,
       "names": [
         "Dr Shital Kumar Garg",
-        "Punit Agarwal"
+        "Punit Agarwal",
+        "Brajraj Sharma"
       ]
     },
     "Civil": {
