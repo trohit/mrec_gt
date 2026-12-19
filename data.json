@@ -1,0 +1,10 @@
+{
+  "updated": "2026-12-19T17:00:00+05:30",
+  "total": 12,
+  "branches": {
+    "ECE": { "count": 5, "names": [] },
+    "CS": { "count": 3, "names": [] },
+    "Mechanical": { "count": 2, "names": [] },
+    "Civil": { "count": 2, "names": [] }
+  }
+}

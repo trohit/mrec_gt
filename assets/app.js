@@ -65,7 +65,7 @@
     var br = data.branches || {};
     var total = Number(data.total) || 0;
     $("#total").textContent = total;
-    $("#heads").textContent = Number(data.heads) || total;
+    $("#heads").textContent = Number(data.heads) || "–";
     var pct = C.GOAL > 0 ? Math.min(100, Math.round((total / C.GOAL) * 100)) : 0;
     $("#goalFill").style.width = pct + "%";
     $("#goalBar").setAttribute("aria-valuenow", pct);
@@ -125,7 +125,7 @@
         var hidden = count - names.length;
         if (hidden > 0) {
           var p1 = document.createElement("p"); p1.className = "priv";
-          p1.textContent = (names.length ? "+ " : "") + hidden + " prefer to stay private";
+          p1.textContent = names.length ? "+ " + hidden + " prefer to stay private" : "Names hidden for privacy.";
           panel.appendChild(p1);
         }
       }
