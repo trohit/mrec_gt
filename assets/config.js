@@ -1,8 +1,8 @@
 // EDIT HERE. No other file needs changes for normal use.
 window.CONFIG = {
   EVENT: "MREC / MNIT 2002 Silver Jubilee Reunion",
-  DEADLINE: "2026-12-25T23:59:59+05:30", // last date to confirm
-  GOAL: 100,                              // registrations target (progress bar). CHANGE ME.
+  DEADLINE: "2026-12-26T23:59:59+05:30", // last date to confirm
+  GOAL: 150,                              // bookings target
   DATA_URL: "data.json",                     // static file. Edit data.json to update.
   FORM_URL: "https://forms.gle/BgTu1xmHWrCKWyYF7",
   UPI_ID: "kaushal.rohitwal@icici",
