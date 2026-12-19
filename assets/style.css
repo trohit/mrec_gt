@@ -78,3 +78,10 @@ code{background:var(--cream);border:1px solid var(--line);border-radius:6px;padd
 .faq ul{padding-left:1.2rem}
 footer{text-align:center;color:var(--mut);font-size:.8rem;padding:16px 16px 32px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.why-list{margin:0 0 12px;padding-left:1.2rem}
+.why-list li{margin:6px 0}
+h3{font:700 1rem Georgia,serif;color:var(--navy);margin:12px 0 6px}
+.dates-list{list-style:none;margin:0;padding:0}
+.dates-list li{padding:8px 0;border-bottom:1px dashed var(--line)}
+.dates-list li:last-child{border:0}
+.dates-list b{display:block;color:var(--navy)}
