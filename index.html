@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MREC / MNIT 2002 Silver Jubilee Reunion · 24–27 Dec 2027 · Jaipur</title>
+<meta name="description" content="25 years after college. See who is coming, by branch. Confirm attendance and pay the commitment amount.">
+<meta property="og:title" content="MREC / MNIT 2002 Silver Jubilee Reunion">
+<meta property="og:description" content="24–27 Dec 2027, Jaipur. See who is coming. Confirm and pay.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="./">MNIT 2002 · 25</a>
+  <nav><a href="./" aria-current="page">Home</a><a href="faq.html">FAQ</a></nav>
+</header>
+
+<section class="hero">
+  <p class="eyebrow">Silver Jubilee · 2002 – 2027</p>
+  <h1>MREC / MNIT 2002<br>Silver Jubilee Reunion</h1>
+  <p class="dates">24–27 December 2027 (Fri–Mon) · Jaipur</p>
+  <p class="lead">25 years after we left college. Confirm you are in, so we can lock a great resort.</p>
+  <div class="cta">
+    <a class="btn primary" id="formBtn" href="#" target="_blank" rel="noopener">Confirm attendance</a>
+    <a class="btn ghost" href="#pay">Pay ₹15,000</a>
+  </div>
+</section>
+
+<main>
+  <div id="demoBanner" class="banner" hidden>DEMO DATA. Live feed not connected yet.</div>
+  <div id="errBanner" class="banner err" hidden>Live count unavailable now. Try later.</div>
+
+  <section class="card progress" aria-labelledby="pTitle">
+    <h2 id="pTitle" class="sr">Progress</h2>
+    <div class="big"><span id="total">–</span><small> batchmates registered</small></div>
+    <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="goalBar"><i id="goalFill"></i></div>
+    <p class="sub"><span id="goalPct">–</span> of <span id="goalN">–</span> goal</p>
+    <div class="stats">
+      <div><b id="heads">–</b><span>total people<br>(with family)</span></div>
+      <div><b id="days">–</b><span id="daysLbl">days left<br>to confirm</span></div>
+      <div><b id="branchN">–</b><span>branches<br>represented</span></div>
+    </div>
+    <p class="upd" id="upd"></p>
+  </section>
+
+  <section aria-labelledby="bTitle">
+    <h2 id="bTitle">Who is coming · by branch</h2>
+    <p class="hint">Tap a branch to see names. First name + last initial. Only people who opted in.</p>
+    <ul id="branches" class="branches"></ul>
+  </section>
+
+  <section class="card" id="pay" aria-labelledby="payTitle">
+    <h2 id="payTitle">Secure your slot</h2>
+    <ol class="steps">
+      <li><b>Fill the form.</b> Attendance, family headcount, room preference.</li>
+      <li><b>Pay ₹15,000</b> commitment by 25 Dec 2026. Refundable till 30 Apr 2027.</li>
+      <li><b>Upload screenshot</b> in Section 4 of the form.</li>
+    </ol>
+    <div class="payrow">
+      <div class="qrbox"><img src="assets/upi-qr.svg" alt="UPI QR code to pay ₹15,000" width="200" height="200"><small>Scan with any UPI app</small></div>
+      <div class="paybtns">
+        <a class="btn primary block" id="payBtn" href="#">Pay ₹15,000 in UPI app</a>
+        <p class="small">Button works on phone. On desktop, scan QR.</p>
+        <div class="upi"><span>UPI ID</span><code id="upiId">–</code><button class="mini" id="copyUpi" type="button">Copy</button></div>
+        <a class="btn ghost block" id="formBtn2" href="#" target="_blank" rel="noopener">Open form · upload screenshot</a>
+      </div>
+    </div>
+    <p class="small">Check payee before you pay. Only this UPI ID is official: <b id="upiId2"></b>. Balance is called later, after resort and costs are locked.</p>
+  </section>
+
+  <section class="card">
+    <h2>Tentative programme</h2>
+    <ul class="prog">
+      <li><b>24 Dec · Fri</b> Arrival, welcome reception, batch interaction, dinner</li>
+      <li><b>25 Dec · Sat</b> Full-day celebration at MNIT, faculty interaction, campus visits</li>
+      <li><b>26 Dec · Sun</b> Family activities, awards, royal gala, entertainment</li>
+      <li><b>27 Dec · Mon</b> Breakfast and checkout</li>
+    </ul>
+    <p><a href="faq.html">Pricing, inclusions, refund → FAQ</a></p>
+  </section>
+
+  <section class="card ask">
+    <h2>Questions?</h2>
+    <p>Ask on WhatsApp. Organisers reply there.</p>
+    <div class="cta">
+      <a class="btn wa" id="waBtn" href="#" target="_blank" rel="noopener">Ask on WhatsApp</a>
+      <a class="btn ghost" id="mailBtn" href="#" hidden>Email us</a>
+      <a class="btn ghost" href="faq.html">Read FAQ</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Run by batch volunteers. Unofficial page, not run by MNIT. Names shown only with consent.</p>
+</footer>
+<script src="assets/config.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
