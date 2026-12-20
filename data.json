@@ -1,16 +1,17 @@
 {
-  "updated": "2026-12-20T19:04:47+05:30",
-  "total": 16,
-  "heads": 44,
-  "paid": 7,
+  "updated": "2026-12-20T20:04:50+05:30",
+  "total": 18,
+  "heads": 46,
+  "paid": 8,
   "branches": {
     "Mechanical": {
-      "count": 3,
-      "heads": 6,
+      "count": 4,
+      "heads": 7,
       "names": [
         "Dr Shital Kumar Garg",
         "Punit Agarwal",
-        "Brajraj Sharma"
+        "Brajraj Sharma",
+        "Sachin Kalla"
       ]
     },
     "Civil": {
@@ -49,16 +50,23 @@
       "names": [
         "Abhishek Rai"
       ]
+    },
+    "Chemical": {
+      "count": 1,
+      "heads": 1,
+      "names": [
+        "Vishal Laad"
+      ]
     }
   },
   "recent": [
     {
-      "name": "Jaiprakash Sharma",
-      "branch": "CS"
+      "name": "Sachin Kalla",
+      "branch": "Mechanical"
     },
     {
-      "name": "Abhishek Rai",
-      "branch": "Electrical"
+      "name": "Vishal Laad",
+      "branch": "Chemical"
     }
   ]
 }
