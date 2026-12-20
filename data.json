@@ -1,8 +1,8 @@
 {
-  "updated": "2026-12-19T21:07:49+05:30",
-  "total": 14,
-  "heads": 39,
-  "paid": 6,
+  "updated": "2026-12-20T11:04:37+05:30",
+  "total": 15,
+  "heads": 43,
+  "paid": 7,
   "branches": {
     "Mechanical": {
       "count": 3,
@@ -40,6 +40,13 @@
         "Rohit Talukdar",
         "Rajesh Kumar",
         "Dimple"
+      ]
+    },
+    "Electrical": {
+      "count": 1,
+      "heads": 4,
+      "names": [
+        "Abhishek Rai"
       ]
     }
   }
