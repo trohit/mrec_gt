@@ -76,6 +76,12 @@
       if (!isNaN(t)) $("#upd").textContent = "Latest response added " + t.toLocaleString("en-IN", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Kolkata" }) + " IST";
     }
 
+    var rc = Array.isArray(data.recent) ? data.recent : [];
+    if (rc.length) {
+      $("#recent").textContent = "Just joined: " + rc.map(function (x) { return x.name + " (" + x.branch + ")"; }).join(", ") + ". List updates hourly.";
+      $("#recent").hidden = false;
+    }
+
     var list = BRANCHES.slice();
     Object.keys(br).forEach(function (k) {
       if (!list.some(function (b) { return b[0] === k; })) list.push([k, k]);

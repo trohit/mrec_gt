@@ -24,13 +24,15 @@ def num(s):
 def nice(s):
     return " ".join(w if w.lower().rstrip(".") in ("dr", "mr", "mrs") and False else w.capitalize() for w in s.split())
 res = {"updated": datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=5, minutes=30))).isoformat(timespec="seconds"),
-       "total": 0, "heads": 0, "paid": 0, "branches": {}}
+       "total": 0, "heads": 0, "paid": 0, "branches": {}, "recent": []}
 for r in rows:
     if not r[iA].lower().startswith("definitely in"): continue
     b = res["branches"].setdefault(branch(r[iB]), {"count": 0, "heads": 0, "names": []})
     h = 1 + (1 if r[iS].lower().startswith("yes") else 0) + num(r[iK1]) + num(r[iK2])
     b["count"] += 1; b["heads"] += h; b["names"].append(nice(r[iN]))
     res["total"] += 1; res["heads"] += h
+    res["recent"].append({"name": nice(r[iN]), "branch": branch(r[iB])})
     if r[iP].lower().startswith("paid"): res["paid"] += 1
+res["recent"] = res["recent"][-2:][::-1]  # sheet rows are chronological; newest first
 json.dump(res, open(out, "w"), indent=2, ensure_ascii=False)
 print(res["total"], "bookings,", res["heads"], "people,", res["paid"], "paid")
