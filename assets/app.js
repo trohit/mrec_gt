@@ -146,7 +146,7 @@
   }
   var ctl = new AbortController();
   var to = setTimeout(function () { ctl.abort(); }, 15000);
-  fetch(C.DATA_URL, { signal: ctl.signal })
+  fetch(C.DATA_URL + "?t=" + Math.floor(Date.now() / 60000), { cache: "no-store", signal: ctl.signal })
     .then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.json(); })
     .then(function (j) { clearTimeout(to); render(j); })
     .catch(function () {
