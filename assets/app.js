@@ -78,7 +78,7 @@
 
     var rc = Array.isArray(data.recent) ? data.recent : [];
     if (rc.length) {
-      $("#recent").textContent = "Just joined: " + rc.map(function (x) { return x.name + " (" + x.branch + ")"; }).join(", ") + ". List updates hourly.";
+      $("#recent").textContent = "Recently joined: " + rc.map(function (x) { return x.name + " (" + x.branch + ")"; }).join(", ") + ". List updates hourly, on the hour (IST).";
       $("#recent").hidden = false;
     }
 
