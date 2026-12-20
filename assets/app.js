@@ -73,7 +73,7 @@
     $("#goalN").textContent = C.GOAL + (data.paid != null ? " · " + data.paid + " paid" : "");
     if (data.updated) {
       var t = new Date(data.updated);
-      if (!isNaN(t)) $("#upd").textContent = "Updated " + t.toLocaleString("en-IN", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+      if (!isNaN(t)) $("#upd").textContent = "Latest response added " + t.toLocaleString("en-IN", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
     }
 
     var list = BRANCHES.slice();
