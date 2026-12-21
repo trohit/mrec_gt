@@ -1,8 +1,8 @@
 {
-  "updated": "2026-12-21T19:04:57+05:30",
-  "total": 19,
-  "heads": 48,
-  "paid": 9,
+  "updated": "2026-12-21T20:04:51+05:30",
+  "total": 21,
+  "heads": 56,
+  "paid": 10,
   "branches": {
     "Mechanical": {
       "count": 4,
@@ -23,13 +23,14 @@
       ]
     },
     "ECE": {
-      "count": 4,
-      "heads": 12,
+      "count": 5,
+      "heads": 16,
       "names": [
         "Piyush Bansal",
         "Deepak Gupta",
         "Hilda Johnson",
-        "Aakash"
+        "Aakash",
+        "Kushagra Sharma"
       ]
     },
     "CS": {
@@ -45,10 +46,11 @@
       ]
     },
     "Electrical": {
-      "count": 1,
-      "heads": 4,
+      "count": 2,
+      "heads": 8,
       "names": [
-        "Abhishek Rai"
+        "Abhishek Rai",
+        "Naveen Anne"
       ]
     },
     "Chemical": {
@@ -68,12 +70,12 @@
   },
   "recent": [
     {
-      "name": "Deepak Babu Bansal",
-      "branch": "Metallurgy"
+      "name": "Kushagra Sharma",
+      "branch": "ECE"
     },
     {
-      "name": "Sachin Kalla",
-      "branch": "Mechanical"
+      "name": "Naveen Anne",
+      "branch": "Electrical"
     }
   ]
 }
