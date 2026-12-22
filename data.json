@@ -1,12 +1,12 @@
 {
-  "updated": "2026-12-22T20:04:55+05:30",
-  "total": 30,
-  "heads": 75,
+  "updated": "2026-12-22T21:04:58+05:30",
+  "total": 33,
+  "heads": 82,
   "paid": 12,
   "branches": {
     "Mechanical": {
-      "count": 9,
-      "heads": 19,
+      "count": 10,
+      "heads": 20,
       "names": [
         "Dr Shital Kumar Garg",
         "Punit Agarwal",
@@ -16,7 +16,8 @@
         "Sunil Kumar Jain",
         "Ravi Garg",
         "Srikant Sree Ram",
-        "Saurabh Vyas"
+        "Saurabh Vyas",
+        "Vivek Chaturvedi"
       ]
     },
     "Civil": {
@@ -54,11 +55,13 @@
       ]
     },
     "Electrical": {
-      "count": 2,
-      "heads": 8,
+      "count": 4,
+      "heads": 14,
       "names": [
         "Abhishek Rai",
-        "Naveen Anne"
+        "Naveen Anne",
+        "Kishor Kumar Pant",
+        "Manoj Kumar Agrawal"
       ]
     },
     "Chemical": {
@@ -85,12 +88,12 @@
   },
   "recent": [
     {
-      "name": "Saurabh Vyas",
+      "name": "Vivek Chaturvedi",
       "branch": "Mechanical"
     },
     {
-      "name": "Rose Mary Chacko",
-      "branch": "Civil"
+      "name": "Manoj Kumar Agrawal",
+      "branch": "Electrical"
     }
   ]
 }
