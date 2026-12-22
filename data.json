@@ -1,17 +1,18 @@
 {
-  "updated": "2026-12-22T09:04:51+05:30",
-  "total": 21,
-  "heads": 56,
+  "updated": "2026-12-22T10:04:55+05:30",
+  "total": 22,
+  "heads": 59,
   "paid": 10,
   "branches": {
     "Mechanical": {
-      "count": 4,
-      "heads": 7,
+      "count": 5,
+      "heads": 10,
       "names": [
         "Dr Shital Kumar Garg",
         "Punit Agarwal",
         "Brajraj Sharma",
-        "Sachin Kalla"
+        "Sachin Kalla",
+        "Rajiv Kumar Das"
       ]
     },
     "Civil": {
@@ -70,12 +71,12 @@
   },
   "recent": [
     {
-      "name": "Kushagra Sharma",
-      "branch": "ECE"
+      "name": "Rajiv Kumar Das",
+      "branch": "Mechanical"
     },
     {
-      "name": "Naveen Anne",
-      "branch": "Electrical"
+      "name": "Kushagra Sharma",
+      "branch": "ECE"
     }
   ]
 }
