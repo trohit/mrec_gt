@@ -1,13 +1,17 @@
 #!/usr/bin/env python3
 """Build data.json from Drive read_file_content JSON of the response sheet.
-Usage: build_data.py <saved_tool_result.json> [out=data.json]
+Usage: build_data.py <sheet.csv | saved_tool_result.json> [out=data.json]
 Booking = attending answer starts with "Definitely In". Heads = self + spouse + kids.
 Only branch, full name, counts leave the sheet. No phone/email/payment proof."""
 import json, re, sys, datetime
 src = sys.argv[1]; out = sys.argv[2] if len(sys.argv) > 2 else "data.json"
-t = json.load(open(src))["fileContent"]
-rows = [[c.strip() for c in l.strip().strip("|").split("|")] for l in t.splitlines()
-        if l.startswith("|") and not re.match(r"^\|\s*:?-", l)]
+if src.lower().endswith(".csv"):
+    import csv
+    rows = [[c.strip() for c in r] for r in csv.reader(open(src, encoding="utf-8-sig"))]
+else:
+    t = json.load(open(src))["fileContent"]
+    rows = [[c.strip() for c in l.strip().strip("|").split("|")] for l in t.splitlines()
+            if l.startswith("|") and not re.match(r"^\|\s*:?-", l)]
 rows = [r for r in rows if any(r)]
 H = rows[0]; rows = rows[1:]
 ix = lambda pat: next(i for i, h in enumerate(H) if re.search(pat, h, re.I))

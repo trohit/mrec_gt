@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-22T16:04:56+05:30",
-  "total": 24,
-  "heads": 62,
+  "updated": "2026-12-22T16:17:23+05:30",
+  "total": 26,
+  "heads": 67,
   "paid": 10,
   "branches": {
     "Mechanical": {
@@ -26,26 +26,28 @@
       ]
     },
     "ECE": {
-      "count": 5,
-      "heads": 16,
+      "count": 6,
+      "heads": 20,
       "names": [
         "Piyush Bansal",
         "Deepak Gupta",
         "Hilda Johnson",
         "Aakash",
-        "Kushagra Sharma"
+        "Kushagra Sharma",
+        "Hira Lal Rajora"
       ]
     },
     "CS": {
-      "count": 6,
-      "heads": 19,
+      "count": 7,
+      "heads": 20,
       "names": [
         "Abhijeet Choudhary",
         "Deepak Kakrania",
         "Rohit Talukdar",
         "Rajesh Kumar",
         "Dimple",
-        "Jaiprakash Sharma"
+        "Jaiprakash Sharma",
+        "Gaurav Sisodia"
       ]
     },
     "Electrical": {
@@ -73,12 +75,12 @@
   },
   "recent": [
     {
-      "name": "Ravi Garg",
-      "branch": "Mechanical"
+      "name": "Gaurav Sisodia",
+      "branch": "CS"
     },
     {
-      "name": "Sunil Kumar Jain",
-      "branch": "Mechanical"
+      "name": "Hira Lal Rajora",
+      "branch": "ECE"
     }
   ]
 }
