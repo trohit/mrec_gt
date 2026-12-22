@@ -1,19 +1,20 @@
 {
-  "updated": "2026-12-22T11:05:07+05:30",
-  "total": 23,
-  "heads": 60,
+  "updated": "2026-12-22T12:04:56+05:30",
+  "total": 24,
+  "heads": 62,
   "paid": 10,
   "branches": {
     "Mechanical": {
-      "count": 6,
-      "heads": 11,
+      "count": 7,
+      "heads": 13,
       "names": [
         "Dr Shital Kumar Garg",
         "Punit Agarwal",
         "Brajraj Sharma",
         "Sachin Kalla",
         "Rajiv Kumar Das",
-        "Sunil Kumar Jain"
+        "Sunil Kumar Jain",
+        "Ravi Garg"
       ]
     },
     "Civil": {
@@ -72,11 +73,11 @@
   },
   "recent": [
     {
-      "name": "Sunil Kumar Jain",
+      "name": "Ravi Garg",
       "branch": "Mechanical"
     },
     {
-      "name": "Rajiv Kumar Das",
+      "name": "Sunil Kumar Jain",
       "branch": "Mechanical"
     }
   ]
