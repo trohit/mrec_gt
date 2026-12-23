@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-23T23:04:58+05:30",
-  "total": 51,
-  "heads": 112,
+  "updated": "2026-12-24T00:04:53+05:30",
+  "total": 52,
+  "heads": 113,
   "branches": {
     "Mechanical": {
       "count": 11,
@@ -48,8 +48,8 @@
       ]
     },
     "CS": {
-      "count": 13,
-      "heads": 31,
+      "count": 14,
+      "heads": 32,
       "names": [
         "Abhijeet Choudhary",
         "Deepak Kakrania",
@@ -63,7 +63,8 @@
         "Avdhesh Palliwal",
         "Amit Chaplot",
         "Ashutosh Gupta",
-        "Bharath Jeganathan"
+        "Bharath Jeganathan",
+        "Ajay Kumar"
       ]
     },
     "Electrical": {
@@ -105,11 +106,11 @@
   },
   "recent": [
     {
-      "name": "Bharath Jeganathan",
+      "name": "Ajay Kumar",
       "branch": "CS"
     },
     {
-      "name": "Ashutosh Gupta",
+      "name": "Bharath Jeganathan",
       "branch": "CS"
     }
   ]
