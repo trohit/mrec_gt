@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-23T20:04:59+05:30",
-  "total": 44,
-  "heads": 101,
+  "updated": "2026-12-23T21:05:04+05:30",
+  "total": 46,
+  "heads": 104,
   "branches": {
     "Mechanical": {
       "count": 11,
@@ -30,8 +30,8 @@
       ]
     },
     "ECE": {
-      "count": 10,
-      "heads": 25,
+      "count": 12,
+      "heads": 28,
       "names": [
         "Piyush Bansal",
         "Deepak Gupta",
@@ -42,7 +42,9 @@
         "Rahul Jain",
         "Sulabh Mohan Sharma",
         "Krishna Deshpande",
-        "Adwitia Chakraborty"
+        "Adwitia Chakraborty",
+        "Kuldeep Deshmane",
+        "Jitendra Barya"
       ]
     },
     "CS": {
@@ -98,12 +100,12 @@
   },
   "recent": [
     {
-      "name": "Adwitia Chakraborty",
+      "name": "Jitendra Barya",
       "branch": "ECE"
     },
     {
-      "name": "Vishal Kumar",
-      "branch": "Metallurgy"
+      "name": "Kuldeep Deshmane",
+      "branch": "ECE"
     }
   ]
 }
