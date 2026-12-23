@@ -1,8 +1,8 @@
 {
-  "updated": "2026-12-23T09:04:57+05:30",
-  "total": 39,
-  "heads": 92,
-  "paid": 16,
+  "updated": "2026-12-23T10:04:56+05:30",
+  "total": 40,
+  "heads": 93,
+  "paid": 17,
   "branches": {
     "Mechanical": {
       "count": 11,
@@ -47,8 +47,8 @@
       ]
     },
     "CS": {
-      "count": 7,
-      "heads": 20,
+      "count": 8,
+      "heads": 21,
       "names": [
         "Abhijeet Choudhary",
         "Deepak Kakrania",
@@ -56,7 +56,8 @@
         "Rajesh Kumar",
         "Dimple",
         "Jaiprakash Sharma",
-        "Gaurav Sisodia"
+        "Gaurav Sisodia",
+        "Priyank Bansal"
       ]
     },
     "Electrical": {
@@ -94,12 +95,12 @@
   },
   "recent": [
     {
-      "name": "Nitin Jain",
-      "branch": "Metallurgy"
+      "name": "Priyank Bansal",
+      "branch": "CS"
     },
     {
-      "name": "Jeeth Xavier Kinatingal",
-      "branch": "Mechanical"
+      "name": "Nitin Jain",
+      "branch": "Metallurgy"
     }
   ]
 }
