@@ -57,7 +57,7 @@
     $("#goalN").textContent = C.GOAL;
     if (data.updated) {
       var t = new Date(data.updated);
-      if (!isNaN(t)) $("#upd").textContent = "Latest response added " + t.toLocaleString("en-IN", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Kolkata" }) + " IST";
+      if (!isNaN(t)) $("#upd").textContent = "Last synced " + t.toLocaleString("en-IN", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Kolkata" }) + " IST";
     }
 
     var rc = Array.isArray(data.recent) ? data.recent : [];

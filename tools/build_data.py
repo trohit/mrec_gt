@@ -29,7 +29,12 @@ def nice(s):
     return " ".join(w if w.lower().rstrip(".") in ("dr", "mr", "mrs") and False else w.capitalize() for w in s.split())
 res = {"updated": datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=5, minutes=30))).isoformat(timespec="seconds"),
        "total": 0, "heads": 0, "branches": {}, "recent": []}
+# One response per person (name + branch). Latest wins, also when it is "Can't Make It".
+latest = {}
 for r in rows:
+    k = (" ".join(r[iN].lower().split()), branch(r[iB]))
+    latest.pop(k, None); latest[k] = r
+for r in latest.values():
     if not r[iA].lower().startswith("definitely in"): continue
     b = res["branches"].setdefault(branch(r[iB]), {"count": 0, "heads": 0, "names": []})
     h = 1 + (1 if r[iS].lower().startswith("yes") else 0) + num(r[iK1]) + num(r[iK2])

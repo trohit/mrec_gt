@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-23T14:04:52+05:30",
-  "total": 42,
-  "heads": 97,
+  "updated": "2026-12-23T14:20:24+05:30",
+  "total": 41,
+  "heads": 96,
   "branches": {
     "Mechanical": {
       "count": 11,
@@ -30,8 +30,8 @@
       ]
     },
     "ECE": {
-      "count": 10,
-      "heads": 25,
+      "count": 9,
+      "heads": 24,
       "names": [
         "Piyush Bansal",
         "Deepak Gupta",
@@ -41,7 +41,6 @@
         "Hira Lal Rajora",
         "Rahul Jain",
         "Sulabh Mohan Sharma",
-        "Krishna Deshpande",
         "Krishna Deshpande"
       ]
     },
