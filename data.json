@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-24T04:04:58+05:30",
-  "total": 56,
-  "heads": 122,
+  "updated": "2026-12-24T05:05:01+05:30",
+  "total": 57,
+  "heads": 123,
   "branches": {
     "Mechanical": {
       "count": 11,
@@ -71,14 +71,15 @@
       ]
     },
     "Electrical": {
-      "count": 5,
-      "heads": 16,
+      "count": 6,
+      "heads": 17,
       "names": [
         "Abhishek Rai",
         "Naveen Anne",
         "Kishor Kumar Pant",
         "Manoj Kumar Agrawal",
-        "Ajay Kumar Arora"
+        "Ajay Kumar Arora",
+        "Deepika Parihar ( Sisodiya)"
       ]
     },
     "Chemical": {
@@ -110,12 +111,12 @@
   },
   "recent": [
     {
-      "name": "Vaibhav Rastogi",
-      "branch": "CS"
+      "name": "Deepika Parihar ( Sisodiya)",
+      "branch": "Electrical"
     },
     {
-      "name": "Anshu Dube",
-      "branch": "Chemical"
+      "name": "Vaibhav Rastogi",
+      "branch": "CS"
     }
   ]
 }
