@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-23T18:05:03+05:30",
-  "total": 42,
-  "heads": 99,
+  "updated": "2026-12-23T19:04:56+05:30",
+  "total": 44,
+  "heads": 101,
   "branches": {
     "Mechanical": {
       "count": 11,
@@ -30,8 +30,8 @@
       ]
     },
     "ECE": {
-      "count": 9,
-      "heads": 24,
+      "count": 10,
+      "heads": 25,
       "names": [
         "Piyush Bansal",
         "Deepak Gupta",
@@ -41,7 +41,8 @@
         "Hira Lal Rajora",
         "Rahul Jain",
         "Sulabh Mohan Sharma",
-        "Krishna Deshpande"
+        "Krishna Deshpande",
+        "Adwitia Chakraborty"
       ]
     },
     "CS": {
@@ -78,12 +79,13 @@
       ]
     },
     "Metallurgy": {
-      "count": 3,
-      "heads": 9,
+      "count": 4,
+      "heads": 10,
       "names": [
         "Deepak Babu Bansal",
         "Nitin Jain",
-        "Vishal Arora"
+        "Vishal Arora",
+        "Vishal Kumar"
       ]
     },
     "Architecture": {
@@ -96,12 +98,12 @@
   },
   "recent": [
     {
-      "name": "Vishal Arora",
-      "branch": "Metallurgy"
+      "name": "Adwitia Chakraborty",
+      "branch": "ECE"
     },
     {
-      "name": "Ankur Khandelia",
-      "branch": "CS"
+      "name": "Vishal Kumar",
+      "branch": "Metallurgy"
     }
   ]
 }
