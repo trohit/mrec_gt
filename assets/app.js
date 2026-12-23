@@ -29,8 +29,8 @@
   $("#formBtn").href = C.FORM_URL;
   $("#formBtn2").href = C.FORM_URL;
   $("#waBtn").href = C.WHATSAPP_URL;
-  if (C.EMAIL) {
-    var m = $("#mailBtn");
+  var m = $("#mailBtn");
+  if (C.EMAIL && m) {
     m.href = "mailto:" + C.EMAIL + "?subject=" + encodeURIComponent("Question: MNIT 2002 reunion");
     m.hidden = false;
   }
