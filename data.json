@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-23T22:04:59+05:30",
-  "total": 46,
-  "heads": 103,
+  "updated": "2026-12-23T23:04:58+05:30",
+  "total": 51,
+  "heads": 112,
   "branches": {
     "Mechanical": {
       "count": 11,
@@ -48,8 +48,8 @@
       ]
     },
     "CS": {
-      "count": 9,
-      "heads": 24,
+      "count": 13,
+      "heads": 31,
       "names": [
         "Abhijeet Choudhary",
         "Deepak Kakrania",
@@ -59,17 +59,22 @@
         "Jaiprakash Sharma",
         "Gaurav Sisodia",
         "Priyank Bansal",
-        "Ankur Khandelia"
+        "Ankur Khandelia",
+        "Avdhesh Palliwal",
+        "Amit Chaplot",
+        "Ashutosh Gupta",
+        "Bharath Jeganathan"
       ]
     },
     "Electrical": {
-      "count": 4,
-      "heads": 14,
+      "count": 5,
+      "heads": 16,
       "names": [
         "Abhishek Rai",
         "Naveen Anne",
         "Kishor Kumar Pant",
-        "Manoj Kumar Agrawal"
+        "Manoj Kumar Agrawal",
+        "Ajay Kumar Arora"
       ]
     },
     "Chemical": {
@@ -100,12 +105,12 @@
   },
   "recent": [
     {
-      "name": "Jitendra Barya",
-      "branch": "ECE"
+      "name": "Bharath Jeganathan",
+      "branch": "CS"
     },
     {
-      "name": "Kuldeep Deshmane",
-      "branch": "ECE"
+      "name": "Ashutosh Gupta",
+      "branch": "CS"
     }
   ]
 }
