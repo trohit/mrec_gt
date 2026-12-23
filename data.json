@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-23T21:05:04+05:30",
+  "updated": "2026-12-23T22:04:59+05:30",
   "total": 46,
-  "heads": 104,
+  "heads": 103,
   "branches": {
     "Mechanical": {
       "count": 11,
@@ -31,7 +31,7 @@
     },
     "ECE": {
       "count": 12,
-      "heads": 28,
+      "heads": 27,
       "names": [
         "Piyush Bansal",
         "Deepak Gupta",
