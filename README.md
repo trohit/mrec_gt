@@ -7,7 +7,7 @@ Names: add "First L." only for people who agreed.
 Commit to `main`. Site redeploys.
 
 ## Settings
-`assets/config.js`: goal, deadline, UPI, links, email.
+`assets/config.js`: goal, deadline, links, email.
 
 ## Host (GitHub Pages)
 Repo > Settings > Pages > Deploy from branch > main / (root).

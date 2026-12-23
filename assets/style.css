@@ -55,13 +55,6 @@ h2{font:700 1.25rem/1.25 Georgia,serif;color:var(--navy);margin:0 0 8px}
 .names .priv{margin-top:8px;font-size:.85rem}
 .steps{padding-left:1.2rem;margin:0 0 14px}
 .steps li{margin:4px 0}
-.payrow{display:grid;gap:16px;align-items:start}
-@media(min-width:560px){.payrow{grid-template-columns:220px 1fr}}
-.qrbox{text-align:center}
-.qrbox img{width:200px;height:200px;max-width:100%;border:1px solid var(--line);border-radius:12px;padding:8px;background:#fff}
-.qrbox small{display:block;color:var(--mut)}
-.upi{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0}
-.upi span{color:var(--mut);font-size:.85rem}
 code{background:var(--cream);border:1px solid var(--line);border-radius:6px;padding:2px 8px;word-break:break-all}
 .mini{border:1px solid var(--gold);background:#fff;border-radius:8px;padding:4px 12px;font-weight:600;color:var(--navy);cursor:pointer;min-height:32px}
 .small{font-size:.85rem;color:var(--mut);margin:6px 0 0}
@@ -85,8 +78,3 @@ h3{font:700 1rem Georgia,serif;color:var(--navy);margin:12px 0 6px}
 .dates-list li{padding:8px 0;border-bottom:1px dashed var(--line)}
 .dates-list li:last-child{border:0}
 .dates-list b{display:block;color:var(--navy)}
-.bank{margin:12px 0;border:1px solid var(--gold);border-radius:10px;padding:8px 12px}
-.bank summary{cursor:pointer;font-weight:600;color:var(--navy)}
-.bank dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:10px 0}
-.bank dt{color:var(--mut);font-size:.85rem}
-.bank dd{margin:0;word-break:break-all}

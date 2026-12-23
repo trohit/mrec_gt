@@ -26,30 +26,14 @@
   };
 
   // ---- wire static links
-  var upi = "upi://pay?pa=" + encodeURIComponent(C.UPI_ID) +
-    "&pn=" + encodeURIComponent(C.UPI_NAME) +
-    "&am=" + C.AMOUNT + "&cu=INR&tn=" + encodeURIComponent("MNIT2002 Reunion commitment");
-  $("#payBtn").href = upi;
   $("#formBtn").href = C.FORM_URL;
   $("#formBtn2").href = C.FORM_URL;
   $("#waBtn").href = C.WHATSAPP_URL;
-  $("#upiId").textContent = C.UPI_ID;
-  $("#upiId2").textContent = C.UPI_ID;
   if (C.EMAIL) {
     var m = $("#mailBtn");
     m.href = "mailto:" + C.EMAIL + "?subject=" + encodeURIComponent("Question: MNIT 2002 reunion");
     m.hidden = false;
   }
-  $("#copyUpi").addEventListener("click", function () {
-    var b = this;
-    var done = function () { b.textContent = "Copied"; setTimeout(function () { b.textContent = "Copy"; }, 1500); };
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(C.UPI_ID).then(done, done);
-    } else {
-      var t = document.createElement("textarea"); t.value = C.UPI_ID; document.body.appendChild(t);
-      t.select(); try { document.execCommand("copy"); } catch (e) {} document.body.removeChild(t); done();
-    }
-  });
 
   // ---- days left
   function daysLeft() {
@@ -70,7 +54,7 @@
     $("#goalFill").style.width = pct + "%";
     $("#goalBar").setAttribute("aria-valuenow", pct);
     $("#goalPct").textContent = pct + "%";
-    $("#goalN").textContent = C.GOAL + (data.paid != null ? " · " + data.paid + " paid" : "");
+    $("#goalN").textContent = C.GOAL + "";
     if (data.updated) {
       var t = new Date(data.updated);
       if (!isNaN(t)) $("#upd").textContent = "Latest response added " + t.toLocaleString("en-IN", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Kolkata" }) + " IST";

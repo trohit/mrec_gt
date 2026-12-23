@@ -5,9 +5,6 @@ window.CONFIG = {
   GOAL: 150,                              // bookings target
   DATA_URL: "data.json",                     // static file. Edit data.json to update.
   FORM_URL: "https://forms.gle/BgTu1xmHWrCKWyYF7",
-  UPI_ID: "kaushal.rohitwal@icici",
-  UPI_NAME: "MNIT 2002 Reunion",
-  AMOUNT: 15000,
   WHATSAPP_URL: "https://chat.whatsapp.com/9iElnlyxQkx5j4zOU3JTld",
   EMAIL: ""                               // optional. Empty = hide mail link.
 };

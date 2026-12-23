@@ -7,5 +7,4 @@
     $("#mailLink").href = "mailto:" + C.EMAIL + "?subject=" + encodeURIComponent("Question: MNIT 2002 reunion");
     $("#mailWrap").hidden = false;
   }
-  document.querySelectorAll(".upi-id").forEach(function (e) { e.textContent = C.UPI_ID; });
 })();

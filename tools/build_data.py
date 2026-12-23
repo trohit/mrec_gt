@@ -16,7 +16,7 @@ rows = [r for r in rows if any(r)]
 H = rows[0]; rows = rows[1:]
 ix = lambda pat: next(i for i, h in enumerate(H) if re.search(pat, h, re.I))
 iN, iB, iA = ix(r"^full name"), ix(r"^branch"), ix(r"attending the silver")
-iS, iK1, iK2, iP = ix(r"spouse attending"), ix(r"kids under"), ix(r"kids 12"), ix(r"payment status")
+iS, iK1, iK2, iP = ix(r"spouse attending"), ix(r"kids under"), ix(r"kids 12"), 0
 def branch(s):
     s = s.lower()
     for k, n in (("comput", "CS"), ("electronic", "ECE"), ("mech", "Mechanical"), ("electrical", "Electrical"),
@@ -28,7 +28,7 @@ def num(s):
 def nice(s):
     return " ".join(w if w.lower().rstrip(".") in ("dr", "mr", "mrs") and False else w.capitalize() for w in s.split())
 res = {"updated": datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=5, minutes=30))).isoformat(timespec="seconds"),
-       "total": 0, "heads": 0, "paid": 0, "branches": {}, "recent": []}
+       "total": 0, "heads": 0, "branches": {}, "recent": []}
 for r in rows:
     if not r[iA].lower().startswith("definitely in"): continue
     b = res["branches"].setdefault(branch(r[iB]), {"count": 0, "heads": 0, "names": []})
@@ -36,7 +36,6 @@ for r in rows:
     b["count"] += 1; b["heads"] += h; b["names"].append(nice(r[iN]))
     res["total"] += 1; res["heads"] += h
     res["recent"].append({"name": nice(r[iN]), "branch": branch(r[iB])})
-    if r[iP].lower().startswith("paid"): res["paid"] += 1
 res["recent"] = res["recent"][-2:][::-1]  # sheet rows are chronological; newest first
 json.dump(res, open(out, "w"), indent=2, ensure_ascii=False)
-print(res["total"], "bookings,", res["heads"], "people,", res["paid"], "paid")
+print(res["total"], "bookings,", res["heads"], "people")
