@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-23T13:04:57+05:30",
-  "total": 41,
-  "heads": 94,
+  "updated": "2026-12-23T14:04:52+05:30",
+  "total": 42,
+  "heads": 97,
   "branches": {
     "Mechanical": {
       "count": 11,
@@ -46,8 +46,8 @@
       ]
     },
     "CS": {
-      "count": 8,
-      "heads": 21,
+      "count": 9,
+      "heads": 24,
       "names": [
         "Abhijeet Choudhary",
         "Deepak Kakrania",
@@ -56,7 +56,8 @@
         "Dimple",
         "Jaiprakash Sharma",
         "Gaurav Sisodia",
-        "Priyank Bansal"
+        "Priyank Bansal",
+        "Ankur Khandelia"
       ]
     },
     "Electrical": {
@@ -95,12 +96,12 @@
   },
   "recent": [
     {
-      "name": "Shikha Jain",
-      "branch": "Chemical"
+      "name": "Ankur Khandelia",
+      "branch": "CS"
     },
     {
-      "name": "Priyank Bansal",
-      "branch": "CS"
+      "name": "Shikha Jain",
+      "branch": "Chemical"
     }
   ]
 }
