@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T23:05:02+05:30",
+  "updated": "2026-12-25T00:05:02+05:30",
   "total": 66,
   "heads": 145,
   "branches": {
@@ -104,10 +104,10 @@
       "heads": 12,
       "names": [
         "Deepak Babu Bansal",
-        "Nitin Jain",
         "Vishal Arora",
         "Vishal Kumar",
-        "Hansraj Meena"
+        "Hansraj Meena",
+        "Nitin Jain"
       ]
     },
     "Architecture": {
@@ -120,12 +120,12 @@
   },
   "recent": [
     {
-      "name": "Peeyush Chitlangia",
-      "branch": "CS"
+      "name": "Nitin Jain",
+      "branch": "Metallurgy"
     },
     {
-      "name": "Sunil Boyal",
-      "branch": "Mechanical"
+      "name": "Peeyush Chitlangia",
+      "branch": "CS"
     }
   ]
 }
