@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-24T17:04:56+05:30",
-  "total": 59,
-  "heads": 125,
+  "updated": "2026-12-24T18:04:58+05:30",
+  "total": 60,
+  "heads": 127,
   "branches": {
     "Mechanical": {
       "count": 11,
@@ -94,13 +94,14 @@
       ]
     },
     "Metallurgy": {
-      "count": 4,
-      "heads": 10,
+      "count": 5,
+      "heads": 12,
       "names": [
         "Deepak Babu Bansal",
         "Nitin Jain",
         "Vishal Arora",
-        "Vishal Kumar"
+        "Vishal Kumar",
+        "Hansraj Meena"
       ]
     },
     "Architecture": {
@@ -113,11 +114,11 @@
   },
   "recent": [
     {
-      "name": "Vipin Kumar Jain",
-      "branch": "CS"
+      "name": "Hansraj Meena",
+      "branch": "Metallurgy"
     },
     {
-      "name": "Gaurav Sisodia",
+      "name": "Vipin Kumar Jain",
       "branch": "CS"
     }
   ]
