@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-24T11:04:58+05:30",
-  "total": 58,
-  "heads": 124,
+  "updated": "2026-12-24T12:04:50+05:30",
+  "total": 59,
+  "heads": 125,
   "branches": {
     "Mechanical": {
       "count": 11,
@@ -49,8 +49,8 @@
       ]
     },
     "CS": {
-      "count": 17,
-      "heads": 37,
+      "count": 18,
+      "heads": 38,
       "names": [
         "Abhijeet Choudhary",
         "Deepak Kakrania",
@@ -58,7 +58,6 @@
         "Rajesh Kumar",
         "Dimple",
         "Jaiprakash Sharma",
-        "Gaurav Sisodia",
         "Priyank Bansal",
         "Ankur Khandelia",
         "Avdhesh Palliwal",
@@ -68,7 +67,9 @@
         "Ajay Kumar",
         "Monika (parihar) Kharya",
         "Vaibhav Rastogi",
-        "Ghanshyam Prajapat"
+        "Ghanshyam Prajapat",
+        "Gaurav Sisodia",
+        "Vipin Kumar Jain"
       ]
     },
     "Electrical": {
@@ -112,12 +113,12 @@
   },
   "recent": [
     {
-      "name": "Ghanshyam Prajapat",
+      "name": "Vipin Kumar Jain",
       "branch": "CS"
     },
     {
-      "name": "Deepika Parihar ( Sisodiya)",
-      "branch": "Electrical"
+      "name": "Gaurav Sisodia",
+      "branch": "CS"
     }
   ]
 }
