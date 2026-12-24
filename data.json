@@ -1,11 +1,11 @@
 {
-  "updated": "2026-12-24T22:05:00+05:30",
-  "total": 64,
-  "heads": 137,
+  "updated": "2026-12-24T23:05:02+05:30",
+  "total": 66,
+  "heads": 145,
   "branches": {
     "Mechanical": {
-      "count": 11,
-      "heads": 21,
+      "count": 12,
+      "heads": 25,
       "names": [
         "Dr Shital Kumar Garg",
         "Punit Agarwal",
@@ -17,7 +17,8 @@
         "Srikant Sree Ram",
         "Saurabh Vyas",
         "Vivek Chaturvedi",
-        "Jeeth Xavier Kinatingal"
+        "Jeeth Xavier Kinatingal",
+        "Sunil Boyal"
       ]
     },
     "Civil": {
@@ -49,8 +50,8 @@
       ]
     },
     "CS": {
-      "count": 20,
-      "heads": 43,
+      "count": 21,
+      "heads": 47,
       "names": [
         "Abhijeet Choudhary",
         "Deepak Kakrania",
@@ -71,7 +72,8 @@
         "Gaurav Sisodia",
         "Vipin Kumar Jain",
         "Sunil Agrawal",
-        "Devraj Goyal"
+        "Devraj Goyal",
+        "Peeyush Chitlangia"
       ]
     },
     "Electrical": {
@@ -118,12 +120,12 @@
   },
   "recent": [
     {
-      "name": "Devraj Goyal",
+      "name": "Peeyush Chitlangia",
       "branch": "CS"
     },
     {
-      "name": "Rakesh Dwivedi",
-      "branch": "Electrical"
+      "name": "Sunil Boyal",
+      "branch": "Mechanical"
     }
   ]
 }
