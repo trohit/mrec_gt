@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-26T00:04:54+05:30",
-  "total": 97,
-  "heads": 230,
+  "updated": "2026-12-26T01:05:01+05:30",
+  "total": 98,
+  "heads": 231,
   "branches": {
     "Mechanical": {
       "count": 16,
@@ -118,13 +118,14 @@
       ]
     },
     "Chemical": {
-      "count": 4,
-      "heads": 4,
+      "count": 5,
+      "heads": 5,
       "names": [
         "Vishal Laad",
         "Shikha Jain",
         "Anshu Dube",
-        "Ajay Agarwal"
+        "Ajay Agarwal",
+        "Ashok Kumar Jain"
       ]
     },
     "Metallurgy": {
@@ -151,12 +152,12 @@
   },
   "recent": [
     {
-      "name": "Paras Goel",
-      "branch": "Architecture"
+      "name": "Ashok Kumar Jain",
+      "branch": "Chemical"
     },
     {
-      "name": "Meghna Doshi",
-      "branch": "CS"
+      "name": "Paras Goel",
+      "branch": "Architecture"
     }
   ]
 }
