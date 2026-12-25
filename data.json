@@ -1,11 +1,11 @@
 {
-  "updated": "2026-12-26T03:05:01+05:30",
-  "total": 98,
-  "heads": 231,
+  "updated": "2026-12-26T04:05:05+05:30",
+  "total": 99,
+  "heads": 235,
   "branches": {
     "Mechanical": {
-      "count": 16,
-      "heads": 34,
+      "count": 17,
+      "heads": 38,
       "names": [
         "Dr Shital Kumar Garg",
         "Punit Agarwal",
@@ -22,7 +22,8 @@
         "Sudeep Verma",
         "Manoj Narayanan",
         "Siddharth Chitlangia",
-        "Saahil Saxena"
+        "Saahil Saxena",
+        "Nilesh Rathi"
       ]
     },
     "Civil": {
@@ -152,12 +153,12 @@
   },
   "recent": [
     {
-      "name": "Ashok Kumar Jain",
-      "branch": "Chemical"
+      "name": "Nilesh Rathi",
+      "branch": "Mechanical"
     },
     {
-      "name": "Paras Goel",
-      "branch": "Architecture"
+      "name": "Ashok Kumar Jain",
+      "branch": "Chemical"
     }
   ]
 }
