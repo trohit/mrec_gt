@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-25T18:05:00+05:30",
-  "total": 85,
-  "heads": 193,
+  "updated": "2026-12-25T19:04:58+05:30",
+  "total": 87,
+  "heads": 201,
   "branches": {
     "Mechanical": {
       "count": 13,
@@ -90,8 +90,8 @@
       ]
     },
     "Electrical": {
-      "count": 11,
-      "heads": 35,
+      "count": 13,
+      "heads": 43,
       "names": [
         "Abhishek Rai",
         "Naveen Anne",
@@ -103,7 +103,9 @@
         "Umesh Jain",
         "Ramesh Chandra Jain",
         "Prahlad Bairwa",
-        "Dilip Porwal"
+        "Dilip Porwal",
+        "Naresh Jangir",
+        "Karan Singh Meena"
       ]
     },
     "Chemical": {
@@ -139,12 +141,12 @@
   },
   "recent": [
     {
-      "name": "Virendra Saini",
-      "branch": "Architecture"
+      "name": "Karan Singh Meena",
+      "branch": "Electrical"
     },
     {
-      "name": "Sanjeev Kumar Goyal",
-      "branch": "ECE"
+      "name": "Naresh Jangir",
+      "branch": "Electrical"
     }
   ]
 }
