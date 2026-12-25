@@ -1,11 +1,11 @@
 {
-  "updated": "2026-12-25T17:04:52+05:30",
-  "total": 80,
-  "heads": 182,
+  "updated": "2026-12-25T18:05:00+05:30",
+  "total": 85,
+  "heads": 193,
   "branches": {
     "Mechanical": {
-      "count": 12,
-      "heads": 25,
+      "count": 13,
+      "heads": 27,
       "names": [
         "Dr Shital Kumar Garg",
         "Punit Agarwal",
@@ -18,23 +18,25 @@
         "Saurabh Vyas",
         "Vivek Chaturvedi",
         "Jeeth Xavier Kinatingal",
-        "Sunil Boyal"
+        "Sunil Boyal",
+        "Sudeep Verma"
       ]
     },
     "Civil": {
-      "count": 5,
-      "heads": 6,
+      "count": 6,
+      "heads": 9,
       "names": [
         "Rahul Singh",
         "Keshav Kumar Agarwal",
         "Rose Mary Chacko",
         "Vikash Kumar",
-        "Venu Gudimetla"
+        "Venu Gudimetla",
+        "Sushil Maheshwari"
       ]
     },
     "ECE": {
-      "count": 19,
-      "heads": 48,
+      "count": 20,
+      "heads": 50,
       "names": [
         "Piyush Bansal",
         "Deepak Gupta",
@@ -54,7 +56,8 @@
         "Trilok Tak",
         "Amit K Gupta",
         "Tarun Kumar Singhal",
-        "Anil Kumar"
+        "Anil Kumar",
+        "Sanjeev Kumar Goyal"
       ]
     },
     "CS": {
@@ -125,21 +128,23 @@
       ]
     },
     "Architecture": {
-      "count": 1,
-      "heads": 1,
+      "count": 3,
+      "heads": 5,
       "names": [
-        "Jayant Nautiyal"
+        "Jayant Nautiyal",
+        "Abhicka Bohra",
+        "Virendra Saini"
       ]
     }
   },
   "recent": [
     {
-      "name": "Anil Kumar",
-      "branch": "ECE"
+      "name": "Virendra Saini",
+      "branch": "Architecture"
     },
     {
-      "name": "Dilip Porwal",
-      "branch": "Electrical"
+      "name": "Sanjeev Kumar Goyal",
+      "branch": "ECE"
     }
   ]
 }
