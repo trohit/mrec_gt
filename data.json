@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-25T10:04:56+05:30",
-  "total": 69,
-  "heads": 151,
+  "updated": "2026-12-25T11:05:03+05:30",
+  "total": 73,
+  "heads": 165,
   "branches": {
     "Mechanical": {
       "count": 12,
@@ -32,8 +32,8 @@
       ]
     },
     "ECE": {
-      "count": 13,
-      "heads": 31,
+      "count": 15,
+      "heads": 37,
       "names": [
         "Piyush Bansal",
         "Deepak Gupta",
@@ -47,7 +47,9 @@
         "Adwitia Chakraborty",
         "Kuldeep Deshmane",
         "Jitendra Barya",
-        "Prasad Samala"
+        "Prasad Samala",
+        "Dhiraj Kumar Sharma",
+        "Prashant Kumar Gupta"
       ]
     },
     "CS": {
@@ -79,8 +81,8 @@
       ]
     },
     "Electrical": {
-      "count": 8,
-      "heads": 23,
+      "count": 10,
+      "heads": 31,
       "names": [
         "Abhishek Rai",
         "Naveen Anne",
@@ -89,7 +91,9 @@
         "Ajay Kumar Arora",
         "Deepika Parihar ( Sisodiya)",
         "Rakesh Dwivedi",
-        "Umesh Jain"
+        "Umesh Jain",
+        "Ramesh Chandra Jain",
+        "Prahlad Bairwa"
       ]
     },
     "Chemical": {
@@ -123,12 +127,12 @@
   },
   "recent": [
     {
-      "name": "Shreegopal Agrawal",
-      "branch": "CS"
+      "name": "Prahlad Bairwa",
+      "branch": "Electrical"
     },
     {
-      "name": "Umesh Jain",
-      "branch": "Electrical"
+      "name": "Prashant Kumar Gupta",
+      "branch": "ECE"
     }
   ]
 }
