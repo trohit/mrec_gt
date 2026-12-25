@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-25T11:05:03+05:30",
-  "total": 73,
-  "heads": 165,
+  "updated": "2026-12-25T12:04:59+05:30",
+  "total": 74,
+  "heads": 167,
   "branches": {
     "Mechanical": {
       "count": 12,
@@ -32,8 +32,8 @@
       ]
     },
     "ECE": {
-      "count": 15,
-      "heads": 37,
+      "count": 16,
+      "heads": 39,
       "names": [
         "Piyush Bansal",
         "Deepak Gupta",
@@ -49,7 +49,8 @@
         "Jitendra Barya",
         "Prasad Samala",
         "Dhiraj Kumar Sharma",
-        "Prashant Kumar Gupta"
+        "Prashant Kumar Gupta",
+        "Trilok Tak"
       ]
     },
     "CS": {
@@ -127,12 +128,12 @@
   },
   "recent": [
     {
-      "name": "Prahlad Bairwa",
-      "branch": "Electrical"
+      "name": "Trilok Tak",
+      "branch": "ECE"
     },
     {
-      "name": "Prashant Kumar Gupta",
-      "branch": "ECE"
+      "name": "Prahlad Bairwa",
+      "branch": "Electrical"
     }
   ]
 }
