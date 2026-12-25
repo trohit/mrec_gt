@@ -1,11 +1,11 @@
 {
-  "updated": "2026-12-25T21:04:59+05:30",
-  "total": 90,
-  "heads": 208,
+  "updated": "2026-12-25T22:04:56+05:30",
+  "total": 92,
+  "heads": 216,
   "branches": {
     "Mechanical": {
-      "count": 13,
-      "heads": 27,
+      "count": 14,
+      "heads": 31,
       "names": [
         "Dr Shital Kumar Garg",
         "Punit Agarwal",
@@ -19,7 +19,8 @@
         "Vivek Chaturvedi",
         "Jeeth Xavier Kinatingal",
         "Sunil Boyal",
-        "Sudeep Verma"
+        "Sudeep Verma",
+        "Manoj Narayanan"
       ]
     },
     "Civil": {
@@ -63,8 +64,8 @@
       ]
     },
     "CS": {
-      "count": 24,
-      "heads": 54,
+      "count": 25,
+      "heads": 58,
       "names": [
         "Abhijeet Choudhary",
         "Deepak Kakrania",
@@ -89,7 +90,8 @@
         "Peeyush Chitlangia",
         "Shreegopal Agrawal",
         "Rs Sinha",
-        "Suprateek Das"
+        "Suprateek Das",
+        "Amit Gupta"
       ]
     },
     "Electrical": {
@@ -144,12 +146,12 @@
   },
   "recent": [
     {
-      "name": "Amit Mukesh Shukla",
-      "branch": "Civil"
+      "name": "Amit Gupta",
+      "branch": "CS"
     },
     {
-      "name": "Ravi Ranjan Sinha",
-      "branch": "ECE"
+      "name": "Manoj Narayanan",
+      "branch": "Mechanical"
     }
   ]
 }
