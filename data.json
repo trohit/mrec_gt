@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-25T20:05:01+05:30",
-  "total": 88,
-  "heads": 204,
+  "updated": "2026-12-25T21:04:59+05:30",
+  "total": 90,
+  "heads": 208,
   "branches": {
     "Mechanical": {
       "count": 13,
@@ -23,20 +23,21 @@
       ]
     },
     "Civil": {
-      "count": 6,
-      "heads": 9,
+      "count": 7,
+      "heads": 12,
       "names": [
         "Rahul Singh",
         "Keshav Kumar Agarwal",
         "Rose Mary Chacko",
         "Vikash Kumar",
         "Venu Gudimetla",
-        "Sushil Maheshwari"
+        "Sushil Maheshwari",
+        "Amit Mukesh Shukla"
       ]
     },
     "ECE": {
-      "count": 20,
-      "heads": 50,
+      "count": 21,
+      "heads": 51,
       "names": [
         "Piyush Bansal",
         "Deepak Gupta",
@@ -57,7 +58,8 @@
         "Amit K Gupta",
         "Tarun Kumar Singhal",
         "Anil Kumar",
-        "Sanjeev Kumar Goyal"
+        "Sanjeev Kumar Goyal",
+        "Ravi Ranjan Sinha"
       ]
     },
     "CS": {
@@ -142,12 +144,12 @@
   },
   "recent": [
     {
-      "name": "Suprateek Das",
-      "branch": "CS"
+      "name": "Amit Mukesh Shukla",
+      "branch": "Civil"
     },
     {
-      "name": "Karan Singh Meena",
-      "branch": "Electrical"
+      "name": "Ravi Ranjan Sinha",
+      "branch": "ECE"
     }
   ]
 }
