@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-25T15:05:04+05:30",
-  "total": 74,
-  "heads": 167,
+  "updated": "2026-12-25T16:04:59+05:30",
+  "total": 78,
+  "heads": 173,
   "branches": {
     "Mechanical": {
       "count": 12,
@@ -22,18 +22,19 @@
       ]
     },
     "Civil": {
-      "count": 4,
-      "heads": 5,
+      "count": 5,
+      "heads": 6,
       "names": [
         "Rahul Singh",
         "Keshav Kumar Agarwal",
         "Rose Mary Chacko",
-        "Vikash Kumar"
+        "Vikash Kumar",
+        "Venu Gudimetla"
       ]
     },
     "ECE": {
-      "count": 16,
-      "heads": 39,
+      "count": 18,
+      "heads": 43,
       "names": [
         "Piyush Bansal",
         "Deepak Gupta",
@@ -50,12 +51,14 @@
         "Prasad Samala",
         "Dhiraj Kumar Sharma",
         "Prashant Kumar Gupta",
-        "Trilok Tak"
+        "Trilok Tak",
+        "Amit K Gupta",
+        "Tarun Kumar Singhal"
       ]
     },
     "CS": {
-      "count": 22,
-      "heads": 50,
+      "count": 23,
+      "heads": 51,
       "names": [
         "Abhijeet Choudhary",
         "Deepak Kakrania",
@@ -78,7 +81,8 @@
         "Sunil Agrawal",
         "Devraj Goyal",
         "Peeyush Chitlangia",
-        "Shreegopal Agrawal"
+        "Shreegopal Agrawal",
+        "Rs Sinha"
       ]
     },
     "Electrical": {
@@ -128,12 +132,12 @@
   },
   "recent": [
     {
-      "name": "Trilok Tak",
-      "branch": "ECE"
+      "name": "Venu Gudimetla",
+      "branch": "Civil"
     },
     {
-      "name": "Prahlad Bairwa",
-      "branch": "Electrical"
+      "name": "Rs Sinha",
+      "branch": "CS"
     }
   ]
 }
