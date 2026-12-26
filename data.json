@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26T10:04:52+05:30",
+  "updated": "2026-12-26T10:41:16+05:30",
   "total": 101,
   "heads": 240,
   "branches": {
@@ -162,5 +162,6 @@
       "name": "Ambadas Rao Chako",
       "branch": "Mechanical"
     }
-  ]
+  ],
+  "rooms": 77
 }

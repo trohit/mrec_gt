@@ -50,6 +50,7 @@
     var total = Number(data.total) || 0;
     $("#total").textContent = total;
     $("#heads").textContent = Number(data.heads) || "–";
+    if (data.rooms != null) { $("#rooms").textContent = "Rooms to book: " + data.rooms; $("#rooms").hidden = false; }
     var pct = C.GOAL > 0 ? Math.min(100, Math.round((total / C.GOAL) * 100)) : 0;
     $("#goalFill").style.width = pct + "%";
     $("#goalBar").setAttribute("aria-valuenow", pct);
