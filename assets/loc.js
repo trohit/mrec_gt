@@ -3,19 +3,13 @@
   fetch("data.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (j) {
     var c = j.cities; if (!c) return;
     var names = Object.keys(c);
-    var g = j.cityGeo || {}, map, pins = {};
+    var g = j.cityGeo || {}, gl;
     function initMap() {
-      if (map || !window.L) return;
-      map = L.map("map", { worldCopyJump: true }).setView([24, 60], 2);
-      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 12, attribution: "© OpenStreetMap" }).addTo(map);
-      names.forEach(function (n) {
-        if (!g[n]) return;
-        var m = L.circleMarker(g[n], { radius: 5 + Math.min(14, c[n] * 1.5), color: "#b3261e", fillOpacity: .6 }).addTo(map);
-        m.on("click", function () { $("cityIn").value = n; show(); });
-        m.bindTooltip(n + ": " + c[n]);
-        pins[n] = m;
-      });
-      setTimeout(function () { map.invalidateSize(); }, 50);
+      if (gl || !window.Globe) return;
+      var pts = names.filter(function (n) { return g[n]; }).map(function (n) { return { name: n, lat: g[n][0], lon: g[n][1], n: c[n] }; });
+      gl = Globe($("globe"), pts, function (n) { $("cityIn").value = n; show(); });
+      gl.resize();
+      $("zIn").onclick = function () { gl.zoom(1.6); }; $("zOut").onclick = function () { gl.zoom(1 / 1.6); };
     }
     var det = $("where");
     det.addEventListener("toggle", function () { if (det.open) initMap(); });
@@ -37,7 +31,7 @@
       if (!q) { out.textContent = "Pick a city to see how many are coming."; return; }
       var hit = names.filter(function (n) { return n.toLowerCase().indexOf(q) > -1; });
       if (!hit.length) { out.textContent = "No bookings from there yet."; return; }
-      if (map && hit.length) { var pts = hit.filter(function (n) { return g[n]; }).map(function (n) { return g[n]; }); if (pts.length) map.fitBounds(L.latLngBounds(pts), { maxZoom: 6, padding: [30, 30] }); }
+      if (gl && hit.length && g[hit[0]]) { gl.focus(hit[0]); }
       var txt = hit.map(function (n) { return n + ": " + c[n]; }).join(" | ");
       out.textContent = txt;
       if (!pw) return;
