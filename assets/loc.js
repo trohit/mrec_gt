@@ -5,10 +5,11 @@
     var names = Object.keys(c);
     var g = j.cityGeo || {}, gl;
     function initMap() {
-      if (gl || !window.Globe) return;
+      if (gl || !window.FlatMap) return;
       var pts = names.filter(function (n) { return g[n]; }).map(function (n) { return { name: n, lat: g[n][0], lon: g[n][1], n: c[n] }; });
-      gl = Globe($("globe"), pts, function (n) { $("cityIn").value = n; show(); });
+      gl = FlatMap($("map"), pts, function (n) { $("cityIn").value = n; show(); });
       gl.resize();
+      $("zIndia").onclick = gl.india; $("zWorld").onclick = gl.world;
       $("zIn").onclick = function () { gl.zoom(1.6); }; $("zOut").onclick = function () { gl.zoom(1 / 1.6); };
     }
     var det = $("where");

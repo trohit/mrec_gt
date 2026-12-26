@@ -38,10 +38,10 @@
 
     <details id="where"><summary>Where are we coming from?</summary>
       <input id="cityIn" list="cityList" placeholder="Search city" autocomplete="off"><datalist id="cityList"></datalist>
-      <canvas id="globe" style="width:100%;aspect-ratio:1;max-width:420px;display:block;margin:.6rem auto;touch-action:none;cursor:grab"></canvas>
-      <p class="small" style="text-align:center"><button id="zIn" type="button">Zoom +</button> <button id="zOut" type="button">Zoom −</button></p>
+      <canvas id="map" role="img" aria-label="World map of attendee cities" style="width:100%;aspect-ratio:16/10;display:block;margin:.6rem 0;border-radius:10px;touch-action:pan-y"></canvas>
+      <p class="small" style="text-align:center"><button id="zIndia" type="button">India</button> <button id="zWorld" type="button">World</button> <button id="zIn" type="button" aria-label="Zoom in">+</button> <button id="zOut" type="button" aria-label="Zoom out">−</button></p>
       <p id="cityOut" class="upd">Pick a city to see how many are coming.</p>
-      <p class="small">Drag to turn. Tap a pin to stop, tap the sea to spin again. Pins show city centres. Counts are bookings.</p></details>
+      <p class="small">Tap a pin to see the count. Zoom in, then drag to move. Pins show city centres. Counts are bookings.</p></details>
 
     <details id="rooms"><summary>How are rooms split?</summary>
       <ul id="roomList"><li>Loading…</li></ul>
@@ -90,7 +90,7 @@
     <p id="admMsg" class="small" role="status"></p></form></footer>
 <script src="assets/config.js?v=20261226p"></script>
 <script src="assets/faq.js?v=20261226q"></script>
-<script src="assets/globe.js?v=3"></script>
-<script src="assets/loc.js?v=20261226f"></script>
+<script src="assets/map.js?v=1"></script>
+<script src="assets/loc.js?v=20261226g"></script>
 </body>
 </html>
