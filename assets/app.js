@@ -127,6 +127,26 @@
       });
       li.appendChild(btn); li.appendChild(panel); ul.appendChild(li);
     });
+    linkPhotos(ul);
+  }
+
+  // ---- link each name to the photo site. Names stay plain text if it is down.
+  function linkPhotos(ul) {
+    if (!C.PICS_URL) return;
+    fetch(C.PICS_URL + "/api/people")
+      .then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.json(); })
+      .then(function (counts) {
+        var byName = {};
+        Object.keys(counts).forEach(function (k) { byName[k.toLowerCase()] = Number(counts[k]) || 0; });
+        ul.querySelectorAll(".names li").forEach(function (li) {
+          var name = li.textContent, n = byName[name.toLowerCase()];
+          var a = document.createElement("a");
+          a.href = C.PICS_URL + "/#who=" + encodeURIComponent(name);
+          a.textContent = name + (n ? " 📷 " + n : " · Tag me");
+          li.textContent = ""; li.appendChild(a);
+        });
+      })
+      .catch(function () {});
   }
 
   // ---- load

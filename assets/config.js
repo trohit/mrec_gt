@@ -6,5 +6,6 @@ window.CONFIG = {
   DATA_URL: "data.json",                     // static file. Edit data.json to update.
   FORM_URL: "https://forms.gle/BgTu1xmHWrCKWyYF7",
   WHATSAPP_URL: "https://chat.whatsapp.com/9iElnlyxQkx5j4zOU3JTld",
+  PICS_URL: "https://pics.snaptape.in", // photo site. Empty = no photo links.
   EMAIL: ""                               // optional. Empty = hide mail link.
 };
