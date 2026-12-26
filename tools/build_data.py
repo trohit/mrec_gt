@@ -30,7 +30,7 @@ def branch(s):
 _ALIAS = {"blr": "Bengaluru", "bangalore": "Bengaluru", "gurgaon": "Gurugram", "delhi": "Delhi", "new delhi": "Delhi",
           "navi mumbai": "Mumbai", "sonipat haryana": "Sonipat", "san francisco california": "San Francisco", "san jose ca": "San Jose",
           "lim": "Limassol", "buffalo grove chicago": "Chicago", "washington dc": "Washington DC", "kanyakumari": "Kanyakumari",
-          "mountain house": "Mountain House", "atlanta": "Atlanta", "austin": "Austin"}
+          "mountain house": "Mountain House", "fatehpur upe": "Fatehpur", "gurugram": "Gurugram", "mysore": "Mysuru", "bengaluru": "Bengaluru", "ghaziabad": "Ghaziabad", "atlanta": "Atlanta", "austin": "Austin"}
 def city(s):
     s = re.sub(r"\b(india|indian|usa|us|uk|united states|united kingdom|uae|cyp|australia|cyprus|qatar|tx|ga|tamilnadu|texas|california|virginia)\b", ",", s.lower())
     parts = [re.sub(r"[^a-z ]", " ", p).strip() for p in re.split(r"[,&.()]|\band\b", s)]
