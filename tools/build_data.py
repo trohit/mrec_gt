@@ -18,7 +18,7 @@ ix = lambda pat: next(i for i, h in enumerate(H) if re.search(pat, h, re.I))
 iN, iB, iA = ix(r"^full name"), ix(r"^branch"), ix(r"attending the silver")
 iS, iK1, iK2, iP = ix(r"spouse attending"), ix(r"kids under"), ix(r"kids 12"), 0
 iO = ix(r"preferred stay")
-fam = single = dbl = 0  # rooms: family=1, solo single=1, solo double=2 share 1, local=0
+fam = single = dbl = loc = 0  # rooms: family=1, solo single=1, solo double=2 share 1, local=0
 def branch(s):
     s = s.lower()
     for k, n in (("comput", "CS"), ("electronic", "ECE"), ("mech", "Mechanical"), ("electrical", "Electrical"),
@@ -46,8 +46,10 @@ for r in latest.values():
     if "family" in o or "spouse" in o: fam += 1
     elif "single" in o: single += 1
     elif "double" in o: dbl += 1
+    else: loc += 1
     res["recent"].append({"name": nice(r[iN]), "branch": branch(r[iB])})
 res["rooms"] = fam + single + -(-dbl // 2)
+res["roomSplit"] = {"family": fam, "single": single, "doublePeople": dbl, "doubleRooms": -(-dbl // 2), "noStay": loc}
 res["recent"] = res["recent"][-2:][::-1]  # sheet rows are chronological; newest first
 json.dump(res, open(out, "w"), indent=2, ensure_ascii=False)
 print(res["total"], "bookings,", res["heads"], "people")

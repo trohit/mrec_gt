@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26T10:41:16+05:30",
+  "updated": "2026-12-26T10:44:38+05:30",
   "total": 101,
   "heads": 240,
   "branches": {
@@ -163,5 +163,12 @@
       "branch": "Mechanical"
     }
   ],
-  "rooms": 77
+  "rooms": 77,
+  "roomSplit": {
+    "family": 50,
+    "single": 18,
+    "doublePeople": 17,
+    "doubleRooms": 9,
+    "noStay": 16
+  }
 }
