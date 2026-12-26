@@ -28,7 +28,7 @@
     }
     function show() {
       var q = $("cityIn").value.trim().toLowerCase(), out = $("cityOut"), pw = $("cityPw").value;
-      if (!q) { out.textContent = "Pick a city to see how many are coming."; return; }
+      if (!q) { if (gl) gl.clear(); out.textContent = "Pick a city to see how many are coming."; return; }
       var hit = names.filter(function (n) { return n.toLowerCase().indexOf(q) > -1; });
       if (!hit.length) { out.textContent = "No bookings from there yet."; return; }
       if (gl && hit.length && g[hit[0]]) { gl.focus(hit[0]); }
