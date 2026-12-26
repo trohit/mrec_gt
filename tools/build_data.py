@@ -17,8 +17,9 @@ H = rows[0]; rows = rows[1:]
 ix = lambda pat: next(i for i, h in enumerate(H) if re.search(pat, h, re.I))
 iN, iB, iA = ix(r"^full name"), ix(r"^branch"), ix(r"attending the silver")
 iS, iK1, iK2, iP = ix(r"spouse attending"), ix(r"kids under"), ix(r"kids 12"), 0
-iO = ix(r"preferred stay")
+iO = ix(r"preferred stay"); iC = ix(r"current city")
 fam = single = dbl = loc = 0
+cityN = {}; cityNames = {}
 grp = {"family": [], "single": [], "double": [], "noStay": []}  # rooms: family=1, solo single=1, solo double=2 share 1, local=0
 def branch(s):
     s = s.lower()
@@ -26,6 +27,17 @@ def branch(s):
                  ("chem", "Chemical"), ("metal", "Metallurgy"), ("civil", "Civil"), ("arch", "Architecture")):
         if k in s: return n
     return "Other"
+_ALIAS = {"blr": "Bengaluru", "bangalore": "Bengaluru", "gurgaon": "Gurugram", "delhi": "Delhi", "new delhi": "Delhi",
+          "navi mumbai": "Mumbai", "sonipat haryana": "Sonipat", "san francisco california": "San Francisco", "san jose ca": "San Jose",
+          "lim": "Limassol", "buffalo grove chicago": "Chicago", "washington dc": "Washington DC", "kanyakumari": "Kanyakumari",
+          "mountain house": "Mountain House", "atlanta": "Atlanta", "austin": "Austin"}
+def city(s):
+    s = re.sub(r"\b(india|indian|usa|us|uk|united states|united kingdom|uae|cyp|australia|cyprus|qatar|tx|ga|tamilnadu|texas|california|virginia)\b", ",", s.lower())
+    parts = [re.sub(r"[^a-z ]", " ", p).strip() for p in re.split(r"[,&.()]|\band\b", s)]
+    parts = [" ".join(p.split()) for p in parts if p.strip()]
+    if not parts: return "Not specified"
+    c = parts[0]
+    return _ALIAS.get(c, c.title())
 def num(s):
     m = re.search(r"\d+", s); return int(m.group()) if m else 0
 def nice(s):
@@ -44,6 +56,7 @@ for r in latest.values():
     b["count"] += 1; b["heads"] += h; b["names"].append(nice(r[iN]))
     res["total"] += 1; res["heads"] += h
     o = r[iO].lower()
+    cc = city(r[iC]); cityN[cc] = cityN.get(cc, 0) + 1; cityNames.setdefault(cc, []).append(nice(r[iN]) + " (" + branch(r[iB]) + ")")
     nm = nice(r[iN]) + " (" + branch(r[iB]) + ")"
     if "family" in o or "spouse" in o: fam += 1; grp["family"].append(nm)
     elif "single" in o: single += 1; grp["single"].append(nm)
@@ -57,11 +70,15 @@ import os, base64
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
 from cryptography.hazmat.primitives import hashes
-_salt, _iv = os.urandom(16), os.urandom(12)
-_key = PBKDF2HMAC(hashes.SHA256(), 32, _salt, 100000).derive(b"showme")
-_ct = AESGCM(_key).encrypt(_iv, json.dumps(grp, ensure_ascii=False).encode(), None)
 b64 = lambda b: base64.b64encode(b).decode()
-res["roomEnc"] = {"salt": b64(_salt), "iv": b64(_iv), "ct": b64(_ct)}
+def enc(obj):
+    salt, iv = os.urandom(16), os.urandom(12)
+    key = PBKDF2HMAC(hashes.SHA256(), 32, salt, 100000).derive(b"showme")
+    ct = AESGCM(key).encrypt(iv, json.dumps(obj, ensure_ascii=False).encode(), None)
+    return {"salt": b64(salt), "iv": b64(iv), "ct": b64(ct)}
+res["roomEnc"] = enc(grp)
+res["cities"] = dict(sorted(cityN.items(), key=lambda kv: (-kv[1], kv[0])))
+res["cityEnc"] = enc(cityNames)
 res["recent"] = res["recent"][-2:][::-1]  # sheet rows are chronological; newest first
 json.dump(res, open(out, "w"), indent=2, ensure_ascii=False)
 print(res["total"], "bookings,", res["heads"], "people")
