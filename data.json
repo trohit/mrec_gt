@@ -1,11 +1,11 @@
 {
-  "updated": "2026-12-26T06:04:51+05:30",
-  "total": 99,
-  "heads": 235,
+  "updated": "2026-12-26T07:04:54+05:30",
+  "total": 100,
+  "heads": 236,
   "branches": {
     "Mechanical": {
-      "count": 17,
-      "heads": 38,
+      "count": 18,
+      "heads": 39,
       "names": [
         "Dr Shital Kumar Garg",
         "Punit Agarwal",
@@ -23,7 +23,8 @@
         "Manoj Narayanan",
         "Siddharth Chitlangia",
         "Saahil Saxena",
-        "Nilesh Rathi"
+        "Nilesh Rathi",
+        "Ambadas Rao Chako"
       ]
     },
     "Civil": {
@@ -153,12 +154,12 @@
   },
   "recent": [
     {
-      "name": "Nilesh Rathi",
+      "name": "Ambadas Rao Chako",
       "branch": "Mechanical"
     },
     {
-      "name": "Ashok Kumar Jain",
-      "branch": "Chemical"
+      "name": "Nilesh Rathi",
+      "branch": "Mechanical"
     }
   ]
 }
