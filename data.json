@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-26T11:04:55+05:30",
-  "total": 101,
-  "heads": 240,
+  "updated": "2026-12-26T12:04:56+05:30",
+  "total": 103,
+  "heads": 246,
   "branches": {
     "Mechanical": {
       "count": 18,
@@ -70,8 +70,8 @@
       ]
     },
     "CS": {
-      "count": 26,
-      "heads": 60,
+      "count": 27,
+      "heads": 63,
       "names": [
         "Abhijeet Choudhary",
         "Deepak Kakrania",
@@ -98,12 +98,13 @@
         "Rs Sinha",
         "Suprateek Das",
         "Amit Gupta",
-        "Meghna Doshi"
+        "Meghna Doshi",
+        "Gopal Kumar"
       ]
     },
     "Electrical": {
-      "count": 13,
-      "heads": 43,
+      "count": 14,
+      "heads": 46,
       "names": [
         "Abhishek Rai",
         "Naveen Anne",
@@ -117,7 +118,8 @@
         "Prahlad Bairwa",
         "Dilip Porwal",
         "Naresh Jangir",
-        "Karan Singh Meena"
+        "Karan Singh Meena",
+        "Mohan Kumar"
       ]
     },
     "Chemical": {
@@ -155,12 +157,12 @@
   },
   "recent": [
     {
-      "name": "Sujit Kumar",
-      "branch": "Civil"
+      "name": "Mohan Kumar",
+      "branch": "Electrical"
     },
     {
-      "name": "Ambadas Rao Chako",
-      "branch": "Mechanical"
+      "name": "Gopal Kumar",
+      "branch": "CS"
     }
   ],
   "rooms": 77,
@@ -169,6 +171,6 @@
     "single": 18,
     "doublePeople": 17,
     "doubleRooms": 9,
-    "noStay": 16
+    "noStay": 18
   }
 }
