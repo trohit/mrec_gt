@@ -18,7 +18,8 @@ ix = lambda pat: next(i for i, h in enumerate(H) if re.search(pat, h, re.I))
 iN, iB, iA = ix(r"^full name"), ix(r"^branch"), ix(r"attending the silver")
 iS, iK1, iK2, iP = ix(r"spouse attending"), ix(r"kids under"), ix(r"kids 12"), 0
 iO = ix(r"preferred stay")
-fam = single = dbl = loc = 0  # rooms: family=1, solo single=1, solo double=2 share 1, local=0
+fam = single = dbl = loc = 0
+grp = {"family": [], "single": [], "double": [], "noStay": []}  # rooms: family=1, solo single=1, solo double=2 share 1, local=0
 def branch(s):
     s = s.lower()
     for k, n in (("comput", "CS"), ("electronic", "ECE"), ("mech", "Mechanical"), ("electrical", "Electrical"),
@@ -43,13 +44,24 @@ for r in latest.values():
     b["count"] += 1; b["heads"] += h; b["names"].append(nice(r[iN]))
     res["total"] += 1; res["heads"] += h
     o = r[iO].lower()
-    if "family" in o or "spouse" in o: fam += 1
-    elif "single" in o: single += 1
-    elif "double" in o: dbl += 1
-    else: loc += 1
+    nm = nice(r[iN]) + " (" + branch(r[iB]) + ")"
+    if "family" in o or "spouse" in o: fam += 1; grp["family"].append(nm)
+    elif "single" in o: single += 1; grp["single"].append(nm)
+    elif "double" in o: dbl += 1; grp["double"].append(nm)
+    else: loc += 1; grp["noStay"].append(nm)
     res["recent"].append({"name": nice(r[iN]), "branch": branch(r[iB])})
 res["rooms"] = fam + single + -(-dbl // 2)
 res["roomSplit"] = {"family": fam, "single": single, "doublePeople": dbl, "doubleRooms": -(-dbl // 2), "noStay": loc}
+# Names per room type: AES-GCM encrypted, key from shared secret (PBKDF2). Page decrypts in browser.
+import os, base64
+from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
+from cryptography.hazmat.primitives import hashes
+_salt, _iv = os.urandom(16), os.urandom(12)
+_key = PBKDF2HMAC(hashes.SHA256(), 32, _salt, 100000).derive(b"showme")
+_ct = AESGCM(_key).encrypt(_iv, json.dumps(grp, ensure_ascii=False).encode(), None)
+b64 = lambda b: base64.b64encode(b).decode()
+res["roomEnc"] = {"salt": b64(_salt), "iv": b64(_iv), "ct": b64(_ct)}
 res["recent"] = res["recent"][-2:][::-1]  # sheet rows are chronological; newest first
 json.dump(res, open(out, "w"), indent=2, ensure_ascii=False)
 print(res["total"], "bookings,", res["heads"], "people")
