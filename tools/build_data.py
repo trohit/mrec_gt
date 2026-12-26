@@ -31,6 +31,7 @@ _ALIAS = {"blr": "Bengaluru", "bangalore": "Bengaluru", "gurgaon": "Gurugram", "
           "navi mumbai": "Mumbai", "sonipat haryana": "Sonipat", "san francisco california": "San Francisco", "san jose ca": "San Jose",
           "lim": "Limassol", "buffalo grove chicago": "Chicago", "washington dc": "Washington DC", "kanyakumari": "Kanyakumari",
           "mountain house": "Mountain House", "fatehpur upe": "Fatehpur", "gurugram": "Gurugram", "mysore": "Mysuru", "bengaluru": "Bengaluru", "ghaziabad": "Ghaziabad", "atlanta": "Atlanta", "austin": "Austin"}
+GEO = {"Jaipur":(26.91,75.79),"Bengaluru":(12.97,77.59),"Delhi":(28.61,77.21),"Mumbai":(19.08,72.88),"Hyderabad":(17.39,78.49),"Noida":(28.54,77.39),"Pune":(18.52,73.86),"Gurugram":(28.46,77.03),"Austin":(30.27,-97.74),"Kolkata":(22.57,88.36),"London":(51.51,-0.13),"Reading":(51.45,-0.97),"San Francisco":(37.77,-122.42),"Vadodara":(22.31,73.18),"Washington DC":(38.91,-77.04),"Ahmedabad":(23.02,72.57),"Ajmer":(26.45,74.64),"Albuquerque":(35.08,-106.65),"Atlanta":(33.75,-84.39),"Chandigarh":(30.73,76.78),"Chicago":(41.88,-87.63),"Dallas":(32.78,-96.80),"Dehradun":(30.32,78.03),"Doha":(25.29,51.53),"Dubai":(25.20,55.27),"Fatehpur":(25.93,80.81),"Fremont":(37.55,-121.99),"Ghaziabad":(28.67,77.45),"Gwalior":(26.22,78.18),"Houston":(29.76,-95.37),"Jodhpur":(26.24,73.02),"Kanyakumari":(8.09,77.54),"Kochi":(9.93,76.27),"Korba":(22.36,82.68),"Limassol":(34.68,33.04),"Los Angeles":(34.05,-118.24),"Melbourne":(-37.81,144.96),"Mountain House":(37.78,-121.54),"Mysuru":(12.30,76.64),"New York":(40.71,-74.01),"Orlando":(28.54,-81.38),"Raipur":(21.25,81.63),"Rawatbhata":(24.93,75.60),"Richmond":(37.54,-77.44),"San Jose":(37.34,-121.89),"Seattle":(47.61,-122.33),"Sonipat":(28.99,77.02),"Southampton":(50.90,-1.40),"Sunnyvale":(37.37,-122.04),"Sydney":(-33.87,151.21),"Udaipur":(24.59,73.71)}
 def city(s):
     s = re.sub(r"\b(india|indian|usa|us|uk|united states|united kingdom|uae|cyp|australia|cyprus|qatar|tx|ga|tamilnadu|texas|california|virginia)\b", ",", s.lower())
     parts = [re.sub(r"[^a-z ]", " ", p).strip() for p in re.split(r"[,&.()]|\band\b", s)]
@@ -79,6 +80,7 @@ def enc(obj):
 res["roomEnc"] = enc(grp)
 res["cities"] = dict(sorted(cityN.items(), key=lambda kv: (-kv[1], kv[0])))
 res["cityEnc"] = enc(cityNames)
+res["cityGeo"] = {k: list(GEO[k]) for k in cityN if k in GEO}
 res["recent"] = res["recent"][-2:][::-1]  # sheet rows are chronological; newest first
 json.dump(res, open(out, "w"), indent=2, ensure_ascii=False)
 print(res["total"], "bookings,", res["heads"], "people")

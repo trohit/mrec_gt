@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>FAQ · MREC / MNIT 2002 Silver Jubilee Reunion</title>
 <link rel="stylesheet" href="assets/style.css?v=20261226p">
+<link rel="stylesheet" href="assets/leaflet.css">
 </head>
 <body>
 <header class="nav">
@@ -35,6 +36,13 @@
         <li><b>Couple:</b> ₹60,000 (±20%).</li>
         <li><b>Singles, kids, event-only attendees:</b> proportionally less.</li>
       </ul><p class="small">Exact details shared once property and deal are final.</p></details>
+
+    <details id="where"><summary>Where are we coming from?</summary>
+      <input id="cityIn" list="cityList" placeholder="Search city" autocomplete="off"><datalist id="cityList"></datalist>
+      <div id="map" style="height:320px;margin:.6rem 0;border-radius:8px"></div>
+      <p id="cityOut" class="upd">Pick a city to see how many are coming.</p>
+      <p class="small"><input id="cityPw" type="password" placeholder="Organiser secret" autocomplete="off"> to see names.</p>
+      <p class="small">Pins show city centres. Counts are bookings.</p></details>
 
     <details id="rooms"><summary>How are rooms split?</summary>
       <ul id="roomList"><li>Loading…</li></ul>
@@ -82,5 +90,7 @@
 <footer><p>Run by batch volunteers. Unofficial page, not run by MNIT.</p></footer>
 <script src="assets/config.js?v=20261226p"></script>
 <script src="assets/faq.js?v=20261226p"></script>
+<script src="assets/leaflet.js"></script>
+<script src="assets/loc.js?v=20261226b"></script>
 </body>
 </html>
