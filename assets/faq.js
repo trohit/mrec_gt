@@ -21,10 +21,14 @@
       "<li><b>Total:</b> " + j.rooms + " rooms</li>" +
       (s.doublePeople % 2 ? "<li class=\"small\">1 solo double-sharer is unpaired.</li>" : "");
     if (!j.roomEnc) return;
-    var box = document.getElementById("roomAdmin");
-    box.hidden = false;
-    document.getElementById("roomGo").onclick = function () {
-      var out = document.getElementById("roomDetail"), pw = document.getElementById("roomPw").value;
+    var $ = function (i) { return document.getElementById(i); };
+    $("admBtn").onclick = function () {
+      var f = $("admForm"); f.hidden = !f.hidden;
+      this.setAttribute("aria-expanded", String(!f.hidden)); if (!f.hidden) $("admTok").focus();
+    };
+    $("admForm").onsubmit = function (ev) {
+      ev.preventDefault();
+      var out = $("roomDetail"), pw = $("admTok").value;
       var b = function (x) { return Uint8Array.from(atob(x), function (c) { return c.charCodeAt(0); }); };
       var e = j.roomEnc, te = new TextEncoder();
       crypto.subtle.importKey("raw", te.encode(pw), "PBKDF2", false, ["deriveKey"]).then(function (k) {
@@ -36,8 +40,13 @@
         Object.keys(L).forEach(function (key) {
           h += "<li><b>" + L[key] + " (" + g[key].length + "):</b> " + g[key].map(function (n) { var d = document.createElement("div"); d.textContent = n; return d.innerHTML; }).join(", ") + "</li>";
         });
-        out.innerHTML = h;
-      }).catch(function () { out.innerHTML = "<li>Wrong secret.</li>"; });
+        out.innerHTML = h; out.hidden = false;
+        $("admMsg").textContent = "Names now show in the city and room sections.";
+        document.dispatchEvent(new CustomEvent("admin", { detail: pw }));
+      }).catch(function () {
+        out.innerHTML = ""; out.hidden = true; $("admMsg").textContent = "Token not valid.";
+        document.dispatchEvent(new CustomEvent("admin", { detail: "" }));
+      });
     };
   }).catch(function () { document.getElementById("roomList").innerHTML = "<li>Unavailable now.</li>"; });
 })();

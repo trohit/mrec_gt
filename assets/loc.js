@@ -17,7 +17,7 @@
     $("cityList").innerHTML = names.map(function (n) { var o = document.createElement("option"); o.value = n; o.label = c[n] + " booking" + (c[n] > 1 ? "s" : ""); return o.outerHTML; }).join("");
     if ($("cityTop")) $("cityTop").textContent = "Top: " + names.slice(0, 5).map(function (n) { return n + " " + c[n]; }).join(", ");
     var b = function (x) { return Uint8Array.from(atob(x), function (ch) { return ch.charCodeAt(0); }); };
-    var cache = {};
+    var cache = {}, tok = "";
     function names_(pw) {
       if (cache[pw]) return cache[pw];
       var e = j.cityEnc;
@@ -27,7 +27,7 @@
         .then(function (buf) { return JSON.parse(new TextDecoder().decode(buf)); });
     }
     function show() {
-      var q = $("cityIn").value.trim().toLowerCase(), out = $("cityOut"), pw = $("cityPw").value;
+      var q = $("cityIn").value.trim().toLowerCase(), out = $("cityOut"), pw = tok;
       if (!q) { if (gl) gl.clear(); out.textContent = "Pick a city to see how many are coming."; return; }
       var hit = names.filter(function (n) { return n.toLowerCase().indexOf(q) > -1; });
       if (!hit.length) { out.textContent = "No bookings from there yet."; return; }
@@ -37,9 +37,9 @@
       if (!pw) return;
       names_(pw).then(function (g) {
         out.textContent = txt + " — " + hit.map(function (n) { return n + ": " + g[n].join(", "); }).join(" | ");
-      }).catch(function () { cache = {}; out.textContent = txt + " — wrong secret."; });
+      }).catch(function () { cache = {}; out.textContent = txt + " — names unavailable."; });
     }
     $("cityIn").addEventListener("input", show);
-    $("cityPw").addEventListener("change", show);
+    document.addEventListener("admin", function (e) { tok = e.detail; show(); });
   }).catch(function (e) { console.error("loc", e); });
 })();

@@ -41,14 +41,11 @@
       <canvas id="globe" style="width:100%;aspect-ratio:1;max-width:420px;display:block;margin:.6rem auto;touch-action:none;cursor:grab"></canvas>
       <p class="small" style="text-align:center"><button id="zIn" type="button">Zoom +</button> <button id="zOut" type="button">Zoom −</button></p>
       <p id="cityOut" class="upd">Pick a city to see how many are coming.</p>
-      <p class="small"><input id="cityPw" type="password" placeholder="Organiser secret" autocomplete="off"> to see names.</p>
       <p class="small">Drag to turn. Tap a pin to stop, tap the sea to spin again. Pins show city centres. Counts are bookings.</p></details>
 
     <details id="rooms"><summary>How are rooms split?</summary>
       <ul id="roomList"><li>Loading…</li></ul>
-      <div id="roomAdmin" hidden><p class="small">Organisers: enter secret to see names.</p>
-        <input id="roomPw" type="password" placeholder="Secret" autocomplete="off"> <button id="roomGo" type="button">Show</button>
-        <ul id="roomDetail"></ul></div>
+      <ul id="roomDetail" hidden></ul>
       <p class="small">Assumptions: one room per couple or family, kids share the parent room. Solo double-occupancy guests are paired two per room, odd one rounded up. Final pairing is by organisers.</p></details>
 
     <details><summary>What do I pay now?</summary>
@@ -87,10 +84,13 @@
   </section>
 </main>
 
-<footer><p>Run by batch volunteers. Unofficial page, not run by MNIT.</p></footer>
+<footer><p>Run by batch volunteers. Unofficial page, not run by MNIT.</p>
+  <button id="admBtn" type="button" aria-expanded="false" aria-controls="admForm" style="background:none;border:0;padding:8px;font:inherit;font-size:.7rem;color:inherit;opacity:.55;cursor:pointer">Admin</button>
+  <form id="admForm" hidden><input id="admTok" type="password" placeholder="Admin token" aria-label="Admin token" autocomplete="off"> <button type="submit">OK</button>
+    <p id="admMsg" class="small" role="status"></p></form></footer>
 <script src="assets/config.js?v=20261226p"></script>
-<script src="assets/faq.js?v=20261226p"></script>
+<script src="assets/faq.js?v=20261226q"></script>
 <script src="assets/globe.js?v=3"></script>
-<script src="assets/loc.js?v=20261226e"></script>
+<script src="assets/loc.js?v=20261226f"></script>
 </body>
 </html>
