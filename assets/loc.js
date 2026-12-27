@@ -13,8 +13,11 @@
       $("zIn").onclick = function () { gl.zoom(1.6); }; $("zOut").onclick = function () { gl.zoom(1 / 1.6); };
     }
     var det = $("where");
-    det.addEventListener("toggle", function () { if (det.open) initMap(); });
-    if (location.hash === "#where") { det.open = true; det.scrollIntoView(); initMap(); }
+    if (!det) initMap();
+    else {
+      det.addEventListener("toggle", function () { if (det.open) initMap(); });
+      if (location.hash === "#where") { det.open = true; det.scrollIntoView(); initMap(); }
+    }
     $("cityList").innerHTML = names.map(function (n) { var o = document.createElement("option"); o.value = n; o.label = c[n] + " booking" + (c[n] > 1 ? "s" : ""); return o.outerHTML; }).join("");
     if ($("cityTop")) $("cityTop").textContent = "Top: " + names.slice(0, 5).map(function (n) { return n + " " + c[n]; }).join(", ");
     var b = function (x) { return Uint8Array.from(atob(x), function (ch) { return ch.charCodeAt(0); }); };

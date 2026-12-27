@@ -65,6 +65,15 @@
     <ul id="branches" class="branches"></ul>
   </section>
 
+  <section class="card" id="whereCard" aria-labelledby="mapTitle">
+    <h2 id="mapTitle">Where is my batchmate?</h2>
+    <input id="cityIn" list="cityList" placeholder="Search city" autocomplete="off"><datalist id="cityList"></datalist>
+    <canvas id="map" role="img" aria-label="World map of attendee cities" style="width:100%;aspect-ratio:16/10;display:block;margin:.6rem 0;border-radius:10px;touch-action:pan-y"></canvas>
+    <p class="small" style="text-align:center"><button id="zIndia" type="button">India</button> <button id="zWorld" type="button">World</button> <button id="zIn" type="button" aria-label="Zoom in">+</button> <button id="zOut" type="button" aria-label="Zoom out">−</button></p>
+    <p id="cityOut" class="upd">Pick a city to see how many are coming.</p>
+    <p class="small">Tap a pin to see the count. Zoom in, then drag to move. Pins show city centres. Counts are bookings.</p>
+  </section>
+
   <section class="card" id="confirm" aria-labelledby="confirmTitle">
     <h2 id="confirmTitle">Secure your slot</h2>
     <p><b>Fill the form.</b> Attendance, family headcount, room preference. We need only your confirmation now, for the group booking.</p>
@@ -115,5 +124,7 @@
 </footer>
 <script src="assets/config.js?v=20261227a"></script>
 <script src="assets/app.js?v=20261227a"></script>
+<script src="assets/map.js?v=1"></script>
+<script src="assets/loc.js?v=20261227b"></script>
 </body>
 </html>
