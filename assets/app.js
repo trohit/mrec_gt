@@ -44,6 +44,18 @@
   if (d > 0) { $("#days").textContent = d; }
   else { $("#days").textContent = "0"; $("#daysLbl").innerHTML = "deadline<br>passed"; }
 
+  // ---- countdown to event
+  function tick() {
+    var ms = Math.max(0, new Date(C.EVENT_START).getTime() - Date.now());
+    var t = Math.floor(ms / 1000);
+    function p(n) { return n < 10 ? "0" + n : "" + n; }
+    $("#cdD").textContent = Math.floor(t / 86400);
+    $("#cdH").textContent = p(Math.floor(t % 86400 / 3600));
+    $("#cdM").textContent = p(Math.floor(t % 3600 / 60));
+    $("#cdS").textContent = p(t % 60);
+  }
+  tick(); setInterval(tick, 1000);
+
   // ---- render
   function render(data) {
     var br = data.branches || {};
