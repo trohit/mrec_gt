@@ -19,7 +19,7 @@ iN, iB, iA = ix(r"^full name"), ix(r"^branch"), ix(r"attending the silver")
 iS, iK1, iK2, iP = ix(r"spouse attending"), ix(r"kids under"), ix(r"kids 12"), 0
 iO = ix(r"preferred stay"); iC = ix(r"current city")
 fam = single = dbl = loc = 0
-cityN = {}; cityNames = {}
+cityN = {}; cityNames = {}; cityShort = {}
 grp = {"family": [], "single": [], "double": [], "noStay": []}  # rooms: family=1, solo single=1, solo double=2 share 1, local=0
 def branch(s):
     s = s.lower()
@@ -39,6 +39,10 @@ def city(s):
     if not parts: return "Not specified"
     c = parts[0]
     return _ALIAS.get(c, c.title())
+def short(s):
+    w = [x for x in s.split() if x.lower().rstrip(".") not in ("dr", "mr", "mrs", "ms", "prof")]
+    w = w or s.split()
+    return w[0] if len(w) < 2 else w[0] + " " + w[-1][0] + "."
 def num(s):
     m = re.search(r"\d+", s); return int(m.group()) if m else 0
 def nice(s):
@@ -58,6 +62,7 @@ for r in latest.values():
     res["total"] += 1; res["heads"] += h
     o = r[iO].lower()
     cc = city(r[iC]); cityN[cc] = cityN.get(cc, 0) + 1; cityNames.setdefault(cc, []).append(nice(r[iN]) + " (" + branch(r[iB]) + ")")
+    cityShort.setdefault(cc, []).append(short(nice(r[iN])) + " (" + branch(r[iB]) + ")")
     nm = nice(r[iN]) + " (" + branch(r[iB]) + ")"
     if "family" in o or "spouse" in o: fam += 1; grp["family"].append(nm)
     elif "single" in o: single += 1; grp["single"].append(nm)
@@ -80,6 +85,7 @@ def enc(obj):
 res["roomEnc"] = enc(grp)
 res["cities"] = dict(sorted(cityN.items(), key=lambda kv: (-kv[1], kv[0])))
 res["cityEnc"] = enc(cityNames)
+res["cityPublic"] = {k: sorted(v) for k, v in cityShort.items()}  # "First L. (Branch)", public by owner decision
 res["cityGeo"] = {k: list(GEO[k]) for k in cityN if k in GEO}
 res["recent"] = res["recent"][-2:][::-1]  # sheet rows are chronological; newest first
 json.dump(res, open(out, "w"), indent=2, ensure_ascii=False)

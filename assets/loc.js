@@ -37,7 +37,8 @@
       if (!hit.length) { out.textContent = "No bookings from there yet."; return; }
       if (gl && hit.length && g[hit[0]]) { gl.focus(hit[0]); }
       var txt = hit.map(function (n) { return n + ": " + c[n]; }).join(" | ");
-      out.textContent = txt;
+      var pub = j.cityPublic || {};
+      out.textContent = txt + " — " + hit.map(function (n) { return n + ": " + (pub[n] || []).join(", "); }).join(" | ");
       if (!pw) return;
       names_(pw).then(function (g) {
         out.textContent = txt + " — " + hit.map(function (n) { return n + ": " + g[n].join(", "); }).join(" | ");
