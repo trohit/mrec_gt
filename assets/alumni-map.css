@@ -38,7 +38,9 @@ main label{display:block;font-weight:700;margin-bottom:6px}
 .nav{z-index:6}#map{scroll-margin-top:48px}
 #who{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin-top:12px}#who:empty{display:none}#who .mini{min-height:44px}#who .small{color:#fff;flex-basis:100%}
 .dlg{width:min(600px,100% - 24px);max-height:calc(100% - 24px);border:0;border-radius:14px;padding:20px;color:var(--ink)}.dlg::backdrop{background:#0f2347b3}
-.dlg label{display:block;font-weight:700;margin-top:12px}.dlg input:not([type=checkbox]),.dlg textarea,.dlg select{display:block;width:100%;font:16px/1.4 inherit;font-family:inherit;padding:10px;border:1px solid var(--mut);border-radius:8px;margin-top:4px;background:#fff}
+.dlg label{display:block;font-weight:700;margin-top:12px}.dlg input:not([type=checkbox]),.dlg textarea,.dlg select{display:block;width:100%;font-family:inherit;font-size:16px;font-weight:400;line-height:1.4;padding:10px;border:1px solid var(--mut);border-radius:8px;margin-top:4px;background:#fff}
 .dlg textarea{min-height:84px}.dlg img{display:block;max-width:180px;border-radius:8px;margin:8px 0}.dlg .check{font-weight:400}.dlg .check input{width:22px;height:22px;vertical-align:middle}
 .dlg .mini{min-height:44px;margin-top:8px}.acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}.lnk{display:flex;justify-content:space-between;align-items:center;gap:8px;overflow-wrap:anywhere}
 #card .btn.block{background:none;margin-top:16px;cursor:pointer}
+.demo{display:flex;flex-wrap:wrap;gap:6px 10px;justify-content:center;align-items:center;background:#fff3cd;color:var(--navy);padding:8px 16px}.demo .mini{min-height:44px}.demo [aria-pressed=true]{background:var(--navy);color:#fff}
+.lnk .mini{flex:none}

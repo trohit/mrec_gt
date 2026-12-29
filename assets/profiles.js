@@ -19,7 +19,7 @@ const OLD = { 'Current Position': 'position', 'Professional Journey': 'journey',
 if (cfg) start().catch(e => { console.error('profiles', e); $('who').textContent = 'Sign-in is not available now.'; });
 
 async function start() {
-  const [A, F, U] = await Promise.all(['app', 'firestore-lite', 'auth'].map(m => import(`${SDK}firebase-${m}.js`)));
+  const [A, F, U] = await Promise.all(['app', 'firestore-lite', 'auth'].map(m => import(cfg.demo ? './demo-sdk.js' : `${SDK}firebase-${m}.js`)));
   const app = A.initializeApp(cfg), db = F.getFirestore(app), auth = U.getAuth(app);
   if (cfg.emulator) { F.connectFirestoreEmulator(db, '127.0.0.1', 8080); U.connectAuthEmulator(auth, 'http://127.0.0.1:9099', { disableWarnings: true }); }
   const M = window.AlumniMap || await new Promise(r => addEventListener('alumnimap', () => r(window.AlumniMap), { once: true }));
