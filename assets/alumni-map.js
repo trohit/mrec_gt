@@ -10,12 +10,16 @@ const country=c=>Object.keys(ABROAD).find(k=>ABROAD[k].split(',').includes(c))||
 // Cities that data.json has no position for yet
 const GEO={'Jhabua Mp':[22.77,74.59],Watchung:[40.64,-74.45],'Greater Noida':[28.47,77.5]};
 const CITY={'Jhabua Mp':'Jhabua'};
+// Same short name and branch as tools/build_data.py. Together they make the profile id.
+const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const branchOf=s=>{s=s.toLowerCase();for(const[k,n]of[['comput','CS'],['electronic','ECE'],['mech','Mechanical'],['electrical','Electrical'],['chem','Chemical'],['metal','Metallurgy'],['civil','Civil'],['arch','Architecture']])if(s.includes(k))return n;return'Other'};
+const shortOf=s=>{const a=s.trim().split(/\s+/),w=a.filter(x=>!/^(dr|mr|mrs|ms|prof)\.*$/i.test(x)),z=w.length?w:a;return z.length<2?z[0]:z[0]+' '+z.at(-1)[0]};
 const get=u=>fetch(u,{cache:'no-store'}).then(r=>{if(!r.ok)throw Error(r.status);return r.json()});
 // profiles.json: introductions, keyed "First L. (Branch), City" as in data.json. The map works without it.
 Promise.all([get('data.json'),get('profiles.json').catch(()=>({}))]).then(([J,B])=>{
 const P=[];let left=0;
 for(const[c,names]of Object.entries(J.cityPublic||{})){const g=(J.cityGeo||{})[c]||GEO[c];if(!g){left+=names.length;continue}
- for(const n of names){const m=/^(.*) \((.*)\)$/.exec(n)||[0,n,''],k=country(c),[x,y]=proj(g[1],g[0]);P.push({name:m[1],branch:m[2],city:CITY[c]||c,country:k,code:CC[k],bio:B[n+', '+c],i:P.length,x,y})}}
+ for(const n of names){const m=/^(.*) \((.*)\)$/.exec(n)||[0,n,''],k=country(c),[x,y]=proj(g[1],g[0]);P.push({id:slug(m[1]+' '+m[2]),name:m[1],branch:m[2],city:CITY[c]||c,country:k,code:CC[k],bio:B[n+', '+c],i:P.length,x,y})}}
 const byC=new Map;for(const p of P)byC.has(p.country)?byC.get(p.country).push(p):byC.set(p.country,[p]);
 const C=[...byC.keys()].sort((a,b)=>byC.get(b).length-byC.get(a).length||a.localeCompare(b));
 const pal=['#c2274d','#0b7a75','#a34a00','#6b2fb3','#2f6b1f','#8a1c7c','#46536b','#7a5300','#00658f','#9c2f1f'];
@@ -42,7 +46,7 @@ function fit(ps,max=6){const X=ps.map(p=>p.x),Y=ps.map(p=>p.y),a=Math.min(...X),
 const rows=ps=>ps.map(p=>`<button class="row" data-one="${p.i}"><b>${esc(p.name)}</b><span>${esc([p.city||p.country,p.branch].filter(Boolean).join(', '))}${p.bio?' <em>Introduction</em>':''}</span></button>`).join('');
 const X='<button class="x" aria-label="Close">×</button>';
 function bio(b){return (b.photo?`<img src="${esc(b.photo)}" alt="${esc(b.name)}">`:'')+(b.study?`<p class="where">${esc(b.study)}</p>`:'')+(b.tagline?`<p class="tagline">${esc(b.tagline)}</p>`:'')+(/^https:\/\//.test(b.linkedin)?`<a class="btn primary" href="${esc(b.linkedin)}" target="_blank" rel="noopener">Connect on LinkedIn</a>`:'')+(b.sections||[]).map(([h,t])=>`<h3>${esc(h)}</h3><p>${esc(t)}</p>`).join('')}
-function show(p){sel=p.i;const b=p.bio;$('card').className=b?'bio':'';$('card').innerHTML=X+`<h2>${esc(b?b.name:p.name)}</h2><div class="where">${esc(where(p))}${b?'':'<br>'+esc(p.branch)}</div>`+(b?bio(b):'');$('card').hidden=false;$('card').scrollTop=0;draw()}
+function show(p){sel=p.i;const b=p.bio;$('card').className=b?'bio':'';$('card').innerHTML=X+`<h2>${esc(b?b.name:p.name)}</h2><div class="where">${esc(where(p))}${b?'':'<br>'+esc(p.branch)}</div>`+(b?bio(b):'');$('card').hidden=false;$('card').scrollTop=0;draw();window.AlumniMap?.onShow?.(p,$('card'))}
 function group(ps){sel=null;$('card').className='';$('card').innerHTML=X+`<h2>${esc(place(ps))}</h2><div class="where">${plural(ps.length,'batchmate','batchmates')}</div>`+rows(ps);$('card').hidden=false;draw()}
 function hide(){sel=null;$('card').hidden=true;draw()}
 function list(){const q=$('q').value.trim().toLowerCase();vis=P.filter(p=>[p.name,p.bio?.name,p.city,p.country,p.branch].join(' ').toLowerCase().includes(q));
@@ -67,7 +71,10 @@ $('in').onclick=()=>zoomAt(1.8);$('out').onclick=()=>zoomAt(1/1.8);$('all').oncl
 $('q').oninput=()=>{hide();list();$('q').value.trim()&&vis.length?fit(vis):$('all').click();};
 const ro=new ResizeObserver(()=>{const z=v.k/k0,cx=w?(w/2-v.x)/v.k:W/2,cy=h?(h/2-v.y)/v.k:H/2;w=map.clientWidth;h=map.clientHeight;k0=Math.min(w/W,h/H);v.k=k0*z;v.x=w/2-cx*v.k;v.y=h/2-cy*v.k;draw()});
 list();ro.observe(map);
-const open=()=>{const p=P.find(p=>p.bio&&'#'+p.bio.id===location.hash);if(p){sel=p.i;requestAnimationFrame(()=>{fit([p]);show(p)})}};
-addEventListener('hashchange',open);open();
+const open=()=>{const p=P.find(p=>'#'+p.id===location.hash||p.bio?.id&&'#'+p.bio.id===location.hash);if(p){sel=p.i;requestAnimationFrame(()=>{fit([p]);show(p)})}};
+addEventListener('hashchange',open);
+// Used by profiles.js
+window.AlumniMap={people:P,show,current:()=>P[sel]||null,refresh(){list();if(sel!==null&&!$('card').hidden)show(P[sel])},idFor:(n,b)=>slug(shortOf(n)+' '+branchOf(b))};
+dispatchEvent(new Event('alumnimap'));open();
 }).catch(e=>{console.error('map',e);$('count').textContent='The map cannot load now. Try again later.'});
 })();
