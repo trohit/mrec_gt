@@ -1,0 +1,19 @@
+{
+  "Shital G. (Mechanical), Delhi": {
+    "id": "shital-garg",
+    "name": "Dr. Shital Kumar Garg",
+    "photo": "assets/people/shital-garg.jpg",
+    "linkedin": "https://www.linkedin.com/in/shital-kumar-garg-phd-20827335",
+    "tagline": "Once an MNITian, Always an MNITian!",
+    "study": "MNIT Mechanical Engineering. Batch of 2002, joined in 1998",
+    "sections": [
+      ["Current Position", "Scientist ‘F’, Defence Research & Development Organisation (DRDO), Solid State Physics Laboratory (SSPL), Delhi."],
+      ["Professional Journey", "Over 24 years of experience in advanced cryogenic technologies, strategic R&D and engineering innovation, contributing to the development of indigenous technologies for critical defence and emerging applications."],
+      ["Academic Background", "Ph.D. and M.Tech in Cryogenics/Thermal Engineering from IIT Delhi."],
+      ["Current Focus", "Leading DRDO’s indigenous development of a 20 mK Dilution Refrigerator for quantum computer and strategic applications."],
+      ["Beyond Work", "Love connecting with people, travelling, exploring new ideas and building meaningful professional and personal networks. Music, coffee."],
+      ["What I Can Offer / Areas to Connect With Me", "Guidance on defence R&D, Government of India funding opportunities, defence ecosystem engagement, and scaling up startups."],
+      ["What I Am Looking For", "Innovative future technologies, deep-tech startups, disruptive and scalable business ideas, and potential technology collaboration opportunities."]
+    ]
+  }
+}
