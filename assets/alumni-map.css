@@ -44,3 +44,4 @@ main label{display:block;font-weight:700;margin-bottom:6px}
 #card .btn.block{background:none;margin-top:16px;cursor:pointer}
 .demo{display:flex;flex-wrap:wrap;gap:6px 10px;justify-content:center;align-items:center;background:#fff3cd;color:var(--navy);padding:8px 16px}.demo .mini{min-height:44px}.demo [aria-pressed=true]{background:var(--navy);color:#fff}
 .lnk .mini{flex:none}
+#ask{flex-basis:100%;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}#ask select{font:inherit;min-height:44px;max-width:100%;border-radius:8px;padding:0 8px}.lnk span{flex:1}.lnk{padding:4px 0}

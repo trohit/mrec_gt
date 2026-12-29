@@ -19,12 +19,13 @@ const OLD = { 'Current Position': 'position', 'Professional Journey': 'journey',
 if (cfg) start().catch(e => { console.error('profiles', e); $('who').textContent = 'Sign-in is not available now.'; });
 
 async function start() {
-  const [A, F, U] = await Promise.all(['app', 'firestore-lite', 'auth'].map(m => import(cfg.demo ? './demo-sdk.js' : `${SDK}firebase-${m}.js`)));
+  const [A, F, U] = await Promise.all(['app', 'firestore-lite', 'auth'].map(m => import(cfg.demo ? './demo-sdk.js?v=2' : `${SDK}firebase-${m}.js`)));
   const app = A.initializeApp(cfg), db = F.getFirestore(app), auth = U.getAuth(app);
   if (cfg.emulator) { F.connectFirestoreEmulator(db, '127.0.0.1', 8080); U.connectAuthEmulator(auth, 'http://127.0.0.1:9099', { disableWarnings: true }); }
   const M = window.AlumniMap || await new Promise(r => addEventListener('alumnimap', () => r(window.AlumniMap), { once: true }));
   const byId = new Map(M.people.map(p => [p.id, p]));
   let user = null, admin = false, mine = null;
+  const LI = window.LINKEDIN_AUTH;
   const canEdit = p => admin || mine === p.id;
   const fail = e => e.code === 'permission-denied' ? 'You do not have permission for this.' : 'It did not work. Check your connection and try again.';
 
@@ -35,7 +36,7 @@ async function start() {
       if (d.startsWith('data:image/jpeg;base64,')) { p.bio.photo = d; if (M.current() === p) M.show(p); return; }
     }
     if (canEdit(p)) card.append(el('button', { className: 'btn ghost block', textContent: p.bio ? 'Edit introduction' : 'Add introduction', onclick: () => edit(p) }));
-    else if (!p.bio && !user) card.append(el('p', { className: 'small', textContent: 'Is this you? Sign in with the Gmail you used on the reunion form to add your introduction.' }), el('button', { className: 'btn ghost block', textContent: 'Sign in with Google', onclick: signIn }));
+    else if (!p.bio && !user) card.append(el('p', { className: 'small', textContent: 'Is this you? Sign in to add your introduction. The Gmail you used on the reunion form works at once.' }), el('button', { className: 'btn ghost block', textContent: 'Sign in with Google', onclick: signIn }), ...(LI ? [el('button', { className: 'btn ghost block', textContent: 'Sign in with LinkedIn', onclick: signInLinkedIn })] : []));
   };
   const all = await F.getDocs(F.collection(db, 'profiles'));
   all.forEach(s => { const p = byId.get(s.id); if (p) p.bio = toBio(s.data()); });
@@ -45,20 +46,53 @@ async function start() {
   const signIn = () => U.signInWithPopup(auth, new U.GoogleAuthProvider()).catch(e => {
     if (!/popup-closed|cancelled-popup/.test(e.code)) $('who').textContent = e.code === 'auth/popup-blocked' ? 'Your browser blocked the sign-in window. Allow pop-ups, or open this page in Chrome or Safari.' : 'Sign-in did not work. Open this page in Chrome or Safari and try again.';
   });
+  // LinkedIn: leave the page, come back with a short-lived token after the #. n proves that this tab asked for it.
+  function signInLinkedIn() {
+    if (cfg.demo) return U.signInWithCustomToken();
+    const n = [...crypto.getRandomValues(new Uint8Array(16))].map(b => b.toString(16).padStart(2, '0')).join('');
+    try { sessionStorage.setItem('li-n', n); } catch { }
+    location.href = LI + '/start?n=' + n;
+  }
+  let note = '';
+  const back = new URLSearchParams(location.hash.slice(1));
+  if (back.has('li') || back.has('lierr')) {
+    history.replaceState(null, '', location.pathname + location.search);
+    let n = null; try { n = sessionStorage.getItem('li-n'); sessionStorage.removeItem('li-n'); } catch { }
+    if (back.has('li') && n && back.get('n') === n) await U.signInWithCustomToken(auth, back.get('li')).catch(e => { console.error(e); note = 'LinkedIn sign-in did not work. Try again.'; });
+    else note = back.get('lierr') === 'cancel' ? 'LinkedIn sign-in was cancelled.' : 'LinkedIn sign-in did not work. Try again.';
+  }
   U.onAuthStateChanged(auth, async u => {
     user = u; admin = false; mine = null; const bar = $('who');
-    if (!u) { bar.replaceChildren(el('button', { id: 'signin', className: 'mini', textContent: 'Sign in to add your introduction', onclick: signIn })); M.refresh(); return; }
-    const mail = u.email.toLowerCase();
-    const [a, o] = await Promise.all(['admins', 'owners'].map(c => F.getDoc(F.doc(db, c, mail)).catch(() => null)));
+    if (!u) { bar.replaceChildren(el('span', { textContent: 'Add your introduction:' }), el('button', { id: 'signin', className: 'mini', textContent: 'Sign in with Google', onclick: signIn }), ...(LI ? [el('button', { id: 'signin-li', className: 'mini', textContent: 'Sign in with LinkedIn', onclick: signInLinkedIn })] : []), ...(note ? [el('p', { className: 'small', textContent: note })] : [])); M.refresh(); return; }
+    note = '';
+    const c = (await U.getIdTokenResult(u).catch(() => null))?.claims || {}, viaLi = !!c.li, mail = viaLi ? c.li_email || '' : u.email.toLowerCase();
+    const read = (col, id) => id ? F.getDoc(F.doc(db, col, id)).catch(() => null) : null;
+    const [a, o, l, q] = await Promise.all([viaLi ? null : read('admins', mail), read('owners', mail), read('links', u.uid), read('claims', u.uid)]);
     if (user !== u) return;
-    admin = !!a?.exists(); mine = o?.data()?.pid || null;
-    const p = byId.get(mine), kids = [el('span', { textContent: u.email + (admin ? ' (admin)' : '') })];
+    admin = !!a?.exists(); mine = l?.data()?.pid || o?.data()?.pid || null;
+    const p = byId.get(mine), kids = [el('span', { textContent: (viaLi ? (c.li_name || mail) + ' (LinkedIn)' : u.email) + (admin ? ' (admin)' : '') })];
     if (p) kids.push(el('button', { id: 'mine', className: 'mini', textContent: p.bio ? 'Edit my introduction' : 'Add my introduction', onclick: () => edit(p) }));
-    if (admin) kids.push(el('button', { id: 'adm', className: 'mini', textContent: 'Link Gmail IDs', onclick: links }));
+    if (admin) kids.push(el('button', { id: 'adm', className: 'mini', textContent: 'Link people', onclick: links }));
     kids.push(el('button', { id: 'signout', className: 'mini', textContent: 'Sign out', onclick: () => U.signOut(auth) }));
-    if (!p && !admin) kids.push(el('p', { className: 'small', textContent: 'This Gmail is not linked to a name on the map. Sign in with the Gmail you used on the reunion form, or ask an organiser to link this one.' }));
+    if (admin) F.getDocs(F.collection(db, 'claims')).then(s => { if (s.size && $('adm')) $('adm').textContent = `Link people (${s.size} waiting)`; }).catch(() => { });
+    if (!p && !admin) kids.push(ask(u, mail, viaLi, c.li_name || u.displayName || '', q?.data()?.pid));
     bar.replaceChildren(...kids); M.refresh();
   });
+
+  // ---- a login that is not linked yet: ask an admin
+  function ask(u, mail, viaLi, name, pid) {
+    const box = el('div', { id: 'ask' }), t = el('p', { className: 'small' }), wait = id => { t.textContent = `Your request for ${byId.get(id)?.name || id} waits for an organiser. You can edit after they approve it.`; };
+    const pick = people('ask-who'), go = el('button', { id: 'ask-go', className: 'mini', textContent: 'Ask to link', onclick: async () => {
+      if (!pick.value) { t.textContent = 'Pick your name first.'; return; }
+      go.disabled = true;
+      try { await F.setDoc(F.doc(db, 'claims', u.uid), { pid: pick.value, mail, name: name.slice(0, 80), via: viaLi ? 'LinkedIn' : 'Google', at: F.serverTimestamp() }); wait(pick.value); } catch (x) { t.textContent = fail(x); }
+      go.disabled = false;
+    } });
+    t.textContent = 'This login is not linked to a name on the map yet. Pick your name and ask an organiser to link it.';
+    if (byId.has(pid)) { pick.value = pid; wait(pid); }
+    box.append(t, pick, go); return box;
+  }
+  function people(id) { return el('select', { id, ariaLabel: 'Name' }, el('option', { value: '', textContent: 'Pick a name' }), ...[...M.people].sort((a, b) => a.name.localeCompare(b.name)).map(p => el('option', { value: p.id, textContent: `${p.name} (${p.branch}), ${p.city}` }))); }
 
   // ---- edit form
   function dialog(title, ...kids) {
@@ -127,10 +161,10 @@ async function start() {
     throw Error('too big');
   }
 
-  // ---- admin: link Gmail IDs to names
+  // ---- admin: link logins to names
   async function links() {
-    const msg = el('p', { id: 'l-msg', className: 'small' }), out = el('div', { id: 'l-out' }), box = el('textarea', { id: 'l-in', placeholder: 'Email⇥Full name⇥Branch' });
-    const person = el('select', { id: 'l-who' }, ...[...M.people].sort((a, b) => a.name.localeCompare(b.name)).map(p => el('option', { value: p.id, textContent: `${p.name} (${p.branch}), ${p.city}` }))), mail = el('input', { id: 'l-mail', type: 'email', placeholder: 'name@gmail.com' });
+    const msg = el('p', { id: 'l-msg', className: 'small' }), out = el('div', { id: 'l-out' }), wait = el('div', { id: 'l-wait' }), box = el('textarea', { id: 'l-in', placeholder: 'Email⇥Full name⇥Branch' });
+    const person = people('l-who'), mail = el('input', { id: 'l-mail', type: 'email', placeholder: 'name@gmail.com' });
     let ready = [];
     const save = el('button', { id: 'l-save', className: 'btn primary', textContent: 'Save links', disabled: true, onclick: async () => {
       save.disabled = true;
@@ -147,13 +181,17 @@ async function start() {
       msg.textContent = `${ready.length} links ready.` + (bad.length ? ` ${bad.length} skipped: ${[...new Set(bad)].join('; ')}.` : '');
     };
     async function show() {
-      const s = await F.getDocs(F.collection(db, 'owners'));
-      out.replaceChildren(el('h3', { textContent: `${s.size} linked now` }), ...s.docs.map(x => el('div', { className: 'lnk' }, el('span', { textContent: `${x.id} → ${byId.get(x.data().pid)?.name || x.data().pid}` }),
+      const [s, l, q] = await Promise.all(['owners', 'links', 'claims'].map(c => F.getDocs(F.collection(db, c)))), who = d => { const p = byId.get(d.pid); return p ? `${p.name} (${p.branch}), ${p.city}` : d.pid; };
+      const act = f => async e => { e.target.disabled = true; try { await f(); show(); } catch (z) { msg.textContent = fail(z); e.target.disabled = false; } };
+      wait.replaceChildren(...(q.size ? [el('h3', { textContent: `${q.size} waiting for you` }), el('p', { className: 'small', textContent: 'Approve only if you know that this login belongs to this person.' })] : []), ...q.docs.map(x => { const d = x.data(); return el('div', { className: 'lnk' }, el('span', { textContent: `${d.name || 'No name'}, ${d.mail || 'no verified email'} (${d.via}) asks for ${who(d)}` }),
+        el('button', { className: 'mini', textContent: 'Approve', onclick: act(() => { const w = F.writeBatch(db); w.set(F.doc(db, 'links', x.id), { pid: d.pid, mail: d.mail || d.name || '' }); w.delete(x.ref); return w.commit(); }) }),
+        el('button', { className: 'mini', textContent: 'Reject', onclick: act(() => F.deleteDoc(x.ref)) })); }));
+      out.replaceChildren(el('h3', { textContent: `${s.size + l.size} linked now` }), ...[...s.docs, ...l.docs].map(x => el('div', { className: 'lnk' }, el('span', { textContent: `${x.data().mail || x.id} → ${byId.get(x.data().pid)?.name || x.data().pid}` }),
         el('button', { className: 'mini', textContent: 'Unlink', onclick: async e => { try { await F.deleteDoc(x.ref); e.target.parentNode.remove(); } catch (z) { msg.textContent = fail(z); } } }))));
     }
-    const d = dialog('Link Gmail IDs to names', el('p', { textContent: 'In the response sheet, copy the columns Email address, Full Name and Branch. Paste them here. Emails go only to the private list, not to the page.' }),
+    const d = dialog('Link people to names', wait, el('h3', { textContent: 'Add from the response sheet' }), el('p', { textContent: 'In the response sheet, copy the columns Email address, Full Name and Branch. Paste them here. Emails go only to the private list, not to the page.' }),
       box, msg, save, el('h3', { textContent: 'Link one person' }), person, mail,
-      el('button', { id: 'l-one', className: 'mini', textContent: 'Link', onclick: async () => { const m = mail.value.trim().toLowerCase(); if (!/^[^@\s/]+@[^@\s/]+$/.test(m)) { msg.textContent = 'Type a Gmail address.'; return; } try { await F.setDoc(F.doc(db, 'owners', m), { pid: person.value }); mail.value = ''; msg.textContent = 'Linked.'; show(); } catch (x) { msg.textContent = fail(x); } } }),
+      el('button', { id: 'l-one', className: 'mini', textContent: 'Link', onclick: async () => { const m = mail.value.trim().toLowerCase(); if (!/^[^@\s/]+@[^@\s/]+$/.test(m)) { msg.textContent = 'Type a Gmail address.'; return; } if (!person.value) { msg.textContent = 'Pick a name.'; return; } try { await F.setDoc(F.doc(db, 'owners', m), { pid: person.value }); mail.value = ''; msg.textContent = 'Linked.'; show(); } catch (x) { msg.textContent = fail(x); } } }),
       out, el('div', { className: 'acts' }, el('button', { className: 'btn ghost', textContent: 'Close', onclick: () => d.close() })));
     show().catch(x => { msg.textContent = fail(x); });
   }

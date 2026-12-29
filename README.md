@@ -16,4 +16,5 @@ Repo > Settings > Pages > Deploy from branch > main / (root).
 - Names and cities: `data.json`. First introduction: `profiles.json`. Others: Firestore.
 - `assets/firebase-config.js`: public web config. `null` = sign-in off.
 - `firestore.rules`: paste in Firebase console > Firestore > Rules. A person edits only the profile linked to their Gmail. Admins edit all.
+- `worker/linkedin.js`: LinkedIn sign-in, runs as its own Cloudflare Worker. Secrets LI_ID, LI_SECRET, SA_JSON live only in Cloudflare.
 - Do not commit Gmail IDs or service account keys.
